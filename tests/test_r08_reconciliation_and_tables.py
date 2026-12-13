@@ -100,14 +100,16 @@ class TestR08ReconciliationAndTables(unittest.TestCase):
 
     def test_r08_manuscript_submission_pdf_compilation(self):
         """C4: compile_manuscript compiles paper/manuscript_submission.tex cleanly with exit code 0."""
-        paper_dir = Path("paper")
-        build_manuscript_variants(paper_dir)
-        submission_tex = paper_dir / "manuscript_submission.tex"
-        self.assertTrue(submission_tex.exists())
+        with tempfile.TemporaryDirectory(prefix="r08-paper-compile-") as tmp_dir:
+            paper_dir = Path(tmp_dir) / "paper"
+            shutil.copytree("paper", paper_dir)
+            build_manuscript_variants(paper_dir)
+            submission_tex = paper_dir / "manuscript_submission.tex"
+            self.assertTrue(submission_tex.exists())
 
-        retcode = compile_manuscript(submission_tex)
-        self.assertEqual(retcode, 0)
-        self.assertTrue((paper_dir / "manuscript_submission.pdf").exists())
+            retcode = compile_manuscript(submission_tex)
+            self.assertEqual(retcode, 0)
+            self.assertTrue((paper_dir / "manuscript_submission.pdf").exists())
 
     def test_r08_strict_empirical_rejects_smoke_test(self):
         """C5: generate_all_tables(..., strict_empirical=True) raises RuntimeError on smoke test manifests."""
