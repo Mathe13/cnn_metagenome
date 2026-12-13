@@ -411,10 +411,30 @@ def generate_historical_snapshot_tables(
         12: "Sliding-window voter consensus on NCBI long contigs.",
     }
 
-    # Dynamic loading from results_dir if artifacts exist
+    # Dynamic loading from results_dir if non-smoke run artifacts exist
+    def _find_empirical_run_artifact(stage_rel: str, filename: str) -> Path | None:
+        runs_root = results_dir / "runs"
+        if not runs_root.is_dir():
+            return None
+        candidates = sorted(
+            runs_root.glob(f"*/{stage_rel}/{filename}"),
+            key=lambda p: p.stat().st_mtime,
+            reverse=True,
+        )
+        for cand in candidates:
+            manifest_path = cand.parent / "manifest.json"
+            if manifest_path.is_file():
+                try:
+                    mdata = json.loads(manifest_path.read_text(encoding="utf-8"))
+                    if mdata.get("is_smoke_test") is False:
+                        return cand
+                except Exception:
+                    continue
+        return None
+
     if results_dir.exists():
-        p4 = results_dir / "n02_benchmark" / "table4_f1_bands.csv"
-        if p4.exists():
+        p4 = _find_empirical_run_artifact("short/01", "table4_f1_bands.csv")
+        if p4 is not None and p4.exists():
             try:
                 t4 = pd.read_csv(p4)
                 table_sources[4] = str(p4)
@@ -440,8 +460,8 @@ def generate_historical_snapshot_tables(
             except Exception:
                 pass
 
-        p7 = results_dir / "n02_calibration" / "table7_hierarchical_entropy.csv"
-        if p7.exists():
+        p7 = _find_empirical_run_artifact("short/02", "table7_hierarchical_entropy.csv")
+        if p7 is not None and p7.exists():
             try:
                 t7 = pd.read_csv(p7)
                 table_sources[7] = str(p7)

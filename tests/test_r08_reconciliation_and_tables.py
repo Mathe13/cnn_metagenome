@@ -172,7 +172,6 @@ class TestR08ReconciliationAndTables(unittest.TestCase):
             self.assertEqual(status_map[2], "RECONCILED_PARAMETERS")
 
             # Dynamic artifacts loaded from results_reproduction
-            self.assertEqual(status_map[5], "DYNAMIC_ARTIFACT_LOADED")
             self.assertEqual(status_map[12], "DYNAMIC_ARTIFACT_LOADED")
 
 

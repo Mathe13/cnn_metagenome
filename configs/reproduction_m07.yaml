@@ -31,7 +31,7 @@ items:
       scientific_identity: *unselected_scientific_identity
       columns: [model, taxonomic_level, backbone_m, fc_params_m, parameters_m, accuracy, top_5, macro_f1, latency_ms]
     output: table_1.csv
-    proposed_source: results_reproduction/runs/<run_id>/short/01/
+    proposed_source: results_reproduction/runs/<run_id>/short/01/benchmark_clean_noise_summary.csv
 
   - item_id: T2
     artifact: ""
@@ -67,7 +67,7 @@ items:
       scientific_identity: *unselected_scientific_identity
       columns: [f1_bin]
     output: table_4.csv
-    proposed_source: results_reproduction/runs/<run_id>/short/01/
+    proposed_source: results_reproduction/runs/<run_id>/short/01/table4_f1_bands.csv
 
   - item_id: T5
     artifact: ""

@@ -11,6 +11,9 @@ build/
 dataset_kraken/*_seqs.csv
 # Heavy binary artifacts under results_reproduction are ignored, while lightweight CSV, JSON, YAML, and PNG files are tracked
 results_reproduction/runs/
+results_reproduction/n02_benchmark/
+results_reproduction/n02_calibration/
+results_reproduction/latent_space/
 results_reproduction/**/*.pt
 results_reproduction/**/*.pth
 results_reproduction/**/*.parquet
@@ -25,5 +28,6 @@ processed_ncbi_splited_parquet/
 *.blg
 *.fls
 *.fdb_latexmk
+P0_EXECUTION_ANALYSIS.md
 
 

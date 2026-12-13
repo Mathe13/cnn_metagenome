@@ -320,7 +320,13 @@ class TestN02BenchmarkAndCalibration(unittest.TestCase):
 
     def test_c13_notebook_01_artifacts_generated(self):
         """C13: Notebook 01 outputs structured artifacts."""
-        out_dir = Path("results_reproduction/n02_benchmark")
+        run_dirs = sorted(
+            (p for p in Path("results_reproduction/runs").glob("*/short/01") if (p / "manifest.json").is_file() and json.loads((p / "manifest.json").read_text(encoding="utf-8")).get("status") == "COMPLETE"),
+            key=lambda p: p.stat().st_mtime,
+        )
+        if not run_dirs:
+            self.skipTest("No isolated short/01 run directory found; run test_c12_notebook_01_execution_smoke_test first.")
+        out_dir = run_dirs[-1]
         expected_files = [
             "benchmark_clean_noise_summary.csv",
             "table2_profiling.csv",
@@ -392,7 +398,13 @@ class TestN02BenchmarkAndCalibration(unittest.TestCase):
 
     def test_c17_notebook_02_artifacts_generated(self):
         """C17: Notebook 02 outputs structured artifacts."""
-        out_dir = Path("results_reproduction/n02_calibration")
+        run_dirs = sorted(
+            (p for p in Path("results_reproduction/runs").glob("*/short/02") if (p / "manifest.json").is_file() and json.loads((p / "manifest.json").read_text(encoding="utf-8")).get("status") == "COMPLETE"),
+            key=lambda p: p.stat().st_mtime,
+        )
+        if not run_dirs:
+            self.skipTest("No isolated short/02 run directory found; run test_c16_notebook_02_execution_smoke_test first.")
+        out_dir = run_dirs[-1]
         expected_files = [
             "confused_pairs_identity.csv",
             "table7_hierarchical_entropy.csv",
@@ -465,6 +477,7 @@ class TestN02BenchmarkAndCalibration(unittest.TestCase):
             "results_reproduction/taxonomy/main_taxonomy_hybrid_CLEANSED.parquet",
             "results_reproduction/index.sqlite",
             "results_reproduction/cache.db",
+            "results_reproduction/runs/test_run/short/01/manifest.json",
         ]
         for f in ignored_files:
             ret = subprocess.run(["git", "check-ignore", f], capture_output=True)
@@ -472,8 +485,8 @@ class TestN02BenchmarkAndCalibration(unittest.TestCase):
 
         # Tracked files (not ignored)
         tracked_files = [
-            "results_reproduction/n02_benchmark/benchmark_clean_noise_summary.csv",
-            "results_reproduction/n02_benchmark/manifest.json",
+            "results_reproduction/reconciliation_report.csv",
+            "results_reproduction/long_voter/table_12_long_voter_comparison.csv",
             "results_reproduction/manifest.yaml",
             "results_reproduction/figure.png",
         ]
@@ -595,7 +608,7 @@ class TestN02BenchmarkAndCalibration(unittest.TestCase):
         self.assertIn("Specialist Comparison at epsilon = 0.10", output_text)
         self.assertIn("Manifest successfully written.", output_text)
 
-        out_dir = Path("results_reproduction/n02_benchmark")
+        out_dir = Path(global_ns["output_dir"])
         self.assertTrue((out_dir / "specialist_comparison.csv").exists())
         self.assertTrue((out_dir / "specialist_comparison_eps010.csv").exists())
 
