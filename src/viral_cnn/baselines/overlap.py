@@ -36,6 +36,11 @@ DEFAULT_METHOD_ALIASES: Dict[str, List[str]] = {
     "BLASTN": ["BLASTN", "blastn", "blast"],
 }
 
+KMER_METHOD_ALIASES: Dict[str, List[str]] = {
+    "Kmer-MultinomialNB": ["Kmer-MultinomialNB", "kmer_multinomial_nb", "kmer_nb"],
+    "Kmer-LogisticRegression": ["Kmer-LogisticRegression", "kmer_logistic_regression", "kmer_logreg"],
+}
+
 
 def reverse_complement(seq: str) -> str:
     """Return the reverse complement for A/C/G/T/N benchmark sequences."""
@@ -295,8 +300,9 @@ def load_prepared_baseline_benchmark(
     predictions: Dict[str, Dict[float, np.ndarray]] = {m: {} for m in target_methods}
     top_candidates: Dict[str, Dict[float, Optional[np.ndarray]]] = {m: {} for m in target_methods}
 
+    all_aliases = {**DEFAULT_METHOD_ALIASES, **KMER_METHOD_ALIASES}
     for method in target_methods:
-        aliases = DEFAULT_METHOD_ALIASES.get(method, [method])
+        aliases = all_aliases.get(method, [method])
         for noise in target_noise:
             tag = f"noise_{round(noise * 100):02d}"
             # Locate prediction file trying aliases
@@ -341,7 +347,12 @@ def load_prepared_baseline_benchmark(
                 value = manifest.get(field)
                 if value is None or value == "" or value == "unknown" or value == [] or value == {}:
                     raise ValueError(f"Empirical manifest field {field} is unknown/empty for {method}/{noise}")
-            expected_policy = {"Kraken2-flat": "Kraken U/root => -1", "BLASTN": "completed BLASTN with no hit => -1"}.get(method)
+            expected_policy = {
+                "Kraken2-flat": "Kraken U/root => -1",
+                "BLASTN": "completed BLASTN with no hit => -1",
+                "Kmer-MultinomialNB": "no valid k-mer => -1",
+                "Kmer-LogisticRegression": "no valid k-mer => -1",
+            }.get(method)
             if expected_policy and manifest["abstention_policy"] != expected_policy:
                 raise ValueError(f"Incompatible abstention policy for {method}/{noise}")
             reference_info = manifest["reference"]
@@ -547,7 +558,7 @@ def load_prepared_baseline_benchmark(
                 raise ValueError(f"Missing predictions (NaN) found in {pred_file}")
 
             predictions[method][noise] = aligned_series.to_numpy(dtype=np.int64)
-            if method not in {"Kraken2-flat", "BLASTN"}:
+            if method not in {"Kraken2-flat", "BLASTN", "Kmer-MultinomialNB", "Kmer-LogisticRegression"}:
                 variant = manifest.get("model_variant", manifest.get("variant"))
                 expected_variant = {
                     "resnet50_species": "resnet_clean_species",
@@ -599,11 +610,11 @@ def load_prepared_baseline_benchmark(
                     if len(valid) != len(np.unique(valid)):
                         raise ValueError(f"Duplicate Top-k species candidate in row {row_index} of {pred_file}")
                 top_candidates[method][noise] = top_arr
-                if method not in {"Kraken2-flat", "BLASTN"} and not np.array_equal(top_arr[:, 0], predictions[method][noise]):
+                if method not in {"Kraken2-flat", "BLASTN", "Kmer-MultinomialNB", "Kmer-LogisticRegression"} and not np.array_equal(top_arr[:, 0], predictions[method][noise]):
                     raise ValueError(f"CNN Top-1 differs from prediction column in {pred_file}")
             else:
                 top_candidates[method][noise] = None
-            if method in {"Kraken2-flat", "BLASTN"}:
+            if method in {"Kraken2-flat", "BLASTN", "Kmer-MultinomialNB", "Kmer-LogisticRegression"}:
                 if "abstention_reason" not in pred_df.columns:
                     raise KeyError(f"Tool predictions must preserve explicit abstention_reason: {pred_file}")
                 is_abstention = predictions[method][noise] == -1
@@ -648,13 +659,15 @@ def load_prepared_baseline_benchmark(
 
 
 
-def inspect_c03_package(benchmark_dir: Union[str, Path], *, include_artifacts: bool = False) -> Dict[str, Any]:
-    """Validate all 35 C03 conditions without executing a model or search tool.
-
-    Reads materialized tables and hashes; unlike the generic preflight this is
-    not metadata-only. READY certifies structural integrity, never reproduction.
-    """
+def inspect_c03_package(
+    benchmark_dir: Union[str, Path],
+    *,
+    include_artifacts: bool = False,
+    methods: Optional[List[str]] = None,
+) -> Dict[str, Any]:
+    """Validate C03 conditions (35 classic or 5*len(methods) with k-mer) without running models."""
     root = Path(benchmark_dir).expanduser().resolve()
+    expected_count = 5 * (len(methods) if methods is not None else len(DEFAULT_METHOD_ALIASES))
     report: Dict[str, Any] = {"path": str(root), "status": "BLOCKED",
         "scientific_reproduction_certified": False, "inspection": "c03_content_and_hashes"}
     try:
@@ -665,7 +678,7 @@ def inspect_c03_package(benchmark_dir: Union[str, Path], *, include_artifacts: b
             raise ValueError("C03 preparation manifest requires explicit status COMPLETE")
         if prep.get("is_smoke_test") is not False:
             raise ValueError("Synthetic preparation is not empirical C03")
-        artifacts = load_prepared_baseline_benchmark(root)
+        artifacts = load_prepared_baseline_benchmark(root, methods=methods)
         report.update(status="READY", n=len(artifacts.audit_df),
             preparation_manifest={"path": str(prep_path), "sha256": _sha256_path(prep_path)},
             method_condition_count=len(artifacts.method_manifests or []),
@@ -673,15 +686,15 @@ def inspect_c03_package(benchmark_dir: Union[str, Path], *, include_artifacts: b
         log_artifact_path("C03 preparation identity", prep_path, extra="sha256=" + report["preparation_manifest"]["sha256"])
         if include_artifacts:
             report["artifacts"] = artifacts
-        if report["method_condition_count"] != 35:
-            raise ValueError("Expected 35 complete C03 method conditions")
+        if report["method_condition_count"] != expected_count:
+            raise ValueError(f"Expected {expected_count} complete C03 method conditions")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         report.update(status="BLOCKED", error=str(exc))
     report["requirements"] = [{"requirement": name, "path": str(path),
         "status": report["status"], "detail": report.get("error", "validated in complete C03 package")}
         for name,path in (("C03 preparation",root/"preparation_manifest.json"),
                           ("C03 database builds referenced by tool conditions",root/"comparison_results"),
-                          ("C03 35 complete method conditions",root/"comparison_results"))]
+                          (f"C03 {expected_count} complete method conditions",root/"comparison_results"))]
     return report
 
 

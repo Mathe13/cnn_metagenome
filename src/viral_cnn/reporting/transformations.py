@@ -367,8 +367,9 @@ def transform_table_2_profiling(df: pd.DataFrame, meta: dict[str, Any]) -> pd.Da
         df["peak_vram_mb"] = df["size_mb"]
 
     cols = ["model", "backbone_m", "fc_params_m", "parameters_m", "peak_vram_mb", "step_time_ms", "throughput_seq_s"]
-    if "gpu_hours" in df.columns:
-        cols.append("gpu_hours")
+    for opt_col in ("gpu_hours", "device_name", "precision", "pytorch_version"):
+        if opt_col in df.columns:
+            cols.append(opt_col)
 
     missing = set(cols) - set(df.columns)
     if missing:

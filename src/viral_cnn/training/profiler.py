@@ -131,13 +131,22 @@ def profile_inference_model(
     device: Union[str, torch.device] = "cpu",
     num_warmup: int = 5,
     num_runs: int = 20,
+    use_amp: bool = False,
 ) -> dict[str, Any]:
     """
     Profiles an inference model to measure parameters, memory footprint,
-    latency, throughput, and estimated GFLOPs.
+    latency, throughput, estimated GFLOPs, hardware metadata, precision,
+    PyTorch version, and peak VRAM.
     Matches the historical benchmark.ipynb profile_model contract.
     """
+    from contextlib import nullcontext
+
     dev = torch.device(device) if isinstance(device, str) else device
+    is_cuda = dev.type == "cuda" and torch.cuda.is_available()
+    amp_enabled = bool(use_amp and is_cuda)
+    precision = "amp" if amp_enabled else "fp32"
+    device_name = str(torch.cuda.get_device_name(dev)) if is_cuda else "cpu"
+
     model = model.to(dev)
     model.eval()
 
@@ -168,24 +177,34 @@ def profile_inference_model(
     gflops = round(flops_per_sample / 1.0e9, 4)
 
     # 4. Warmup passes
+    amp_ctx = (lambda: torch.amp.autocast(device_type="cuda")) if amp_enabled else nullcontext
     with torch.no_grad():
         for _ in range(num_warmup):
-            _ = model(x)
-        if dev.type == "cuda" and torch.cuda.is_available():
+            with amp_ctx():
+                _ = model(x)
+        if is_cuda:
             torch.cuda.synchronize(dev)
+            torch.cuda.reset_peak_memory_stats(dev)
 
     # 5. Latency benchmarking
     latencies: list[float] = []
     with torch.no_grad():
         for _ in range(num_runs):
-            if dev.type == "cuda" and torch.cuda.is_available():
+            if is_cuda:
                 torch.cuda.synchronize(dev)
             t0 = time.perf_counter()
-            _ = model(x)
-            if dev.type == "cuda" and torch.cuda.is_available():
+            with amp_ctx():
+                _ = model(x)
+            if is_cuda:
                 torch.cuda.synchronize(dev)
             t1 = time.perf_counter()
             latencies.append((t1 - t0) * 1000.0)
+
+    peak_vram_mb = (
+        round(float(torch.cuda.max_memory_allocated(dev) / (1024.0 ** 2)), 2)
+        if is_cuda
+        else 0.0
+    )
 
     avg_latency = float(np.mean(latencies)) if latencies else 0.0
     std_latency = float(np.std(latencies)) if latencies else 0.0
@@ -203,4 +222,8 @@ def profile_inference_model(
         "avg_latency_ms": round(avg_latency, 2),
         "std_latency_ms": round(std_latency, 2),
         "throughput_seq_sec": round(float(throughput), 1),
+        "device_name": device_name,
+        "precision": precision,
+        "pytorch_version": str(torch.__version__),
+        "peak_vram_mb": peak_vram_mb,
     }

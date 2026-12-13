@@ -15,6 +15,7 @@ methods:
   - convnext_noise_species
   - Kraken2-flat
   - BLASTN
+  - Kmer-MultinomialNB
 tool_parameters:
   kraken2_confidence: 0.0
   blast_task: blastn
@@ -22,3 +23,5 @@ tool_parameters:
   blast_dust: yes
   blast_max_target_seqs: 100
   blast_max_hsps: 1
+  kmer_k: 6
+  kmer_alpha: 1.0

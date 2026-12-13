@@ -5,4 +5,4 @@ population_id: unknown
 split_id: unknown
 # Select an existing completed package through C03_PREPARED_DIR or set this path.
 # Relative c03_prepared_dir paths resolve under DATA_ROOT.
-c03_prepared_dir: null
+c03_prepared_dir: results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared
