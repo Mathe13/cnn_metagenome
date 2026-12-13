@@ -1,0 +1,63 @@
+{
+  "abstention_policy": "completed BLASTN with no hit => -1",
+  "baseline_protocol": "c03_paired_v1",
+  "class_order_sha256": "e9710b5ad9d74b6d2a8b6cd7177cf4a625cb92172edf4950f8fdf7dba55ffadc",
+  "command": [
+    "blastn",
+    "-task",
+    "blastn",
+    "-db",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/blast_db/train",
+    "-query",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_02.fasta",
+    "-out",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/raw_blastn_noise_02.txt",
+    "-outfmt",
+    "6 qseqid sseqid bitscore evalue pident length",
+    "-evalue",
+    "1e-5",
+    "-dust",
+    "yes",
+    "-max_target_seqs",
+    "100",
+    "-max_hsps",
+    "1",
+    "-num_threads",
+    "16"
+  ],
+  "completion": "COMPLETE",
+  "execution_details": {
+    "blast_max_hsps": 1,
+    "blast_max_target_seqs": 100,
+    "query_csv_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_02.csv",
+    "query_csv_sha256": "94f673d30e2fd205a860bc642177d9d5f5e1cdf4ad697abba652c3896299ffb7",
+    "query_fasta_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_02.fasta",
+    "query_fasta_sha256": "a27a07a12a7dfa04b61ee64d697e4f5757f48ccd54754908fe61915a2576849d",
+    "raw_output_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/raw_blastn_noise_02.txt",
+    "raw_output_sha256": "3bff3c284c6bb2a2414c7fd1c1af74f34f15ada02db026a422701a421829284e",
+    "report_path": null,
+    "report_sha256": null,
+    "threads": 16
+  },
+  "is_smoke_test": false,
+  "method": "BLASTN",
+  "noise_protocol": "resample_including_original_v1",
+  "noise_rate": 0.02,
+  "output_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/predictions_BLASTN_noise_02.csv",
+  "output_sha256": "fc78327e70f144bff0294e5f0f1580dd51e3511edef440ede88e58627a97433c",
+  "query_manifest": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_manifest_noise_02.json",
+    "sha256": "2bf4fc35a577d0cba874ea623374fa5007bf9b7b230984da48448af51c7e4b54"
+  },
+  "reference": {
+    "database_build_manifest": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/database_build_manifest.json",
+      "sha256": "a6e5080c0d1d05ced3c21d349761e59b58e3ae53142cb0108635db3580afb9ae"
+    },
+    "database_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/blast_db/train",
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/reference_manifest.json",
+    "sha256": "c2bf7378722ee10c0dcf7c208498e0ad7b5e0f095f2f88d3d576234fede2beed",
+    "source_reference_sha256": "6a09ea59ef776bed1d274a2ce4e58c82430b5c50ef5de38dd4455f922fbe6586"
+  },
+  "tool_version": "blastn: 2.17.0+"
+}

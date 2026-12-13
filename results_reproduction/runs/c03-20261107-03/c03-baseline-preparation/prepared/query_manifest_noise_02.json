@@ -1,0 +1,45 @@
+{
+  "baseline_protocol": "c03_paired_v1",
+  "class_order_file": {
+    "path": "/home/mlima/workspace/cnn_metagenome/dataset_kraken/species_name_ids.csv",
+    "sha256": "51002670cf805a448c01b6d2c65c3dfb4038e020277f238c0a4719155c216517"
+  },
+  "class_order_sha256": "e9710b5ad9d74b6d2a8b6cd7177cf4a625cb92172edf4950f8fdf7dba55ffadc",
+  "clean_queries": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_clean.csv",
+    "sha256": "9f89f37f84b1784cac2fb40a3ad74fe7ac84d122717563df18d0344b6b0029c2"
+  },
+  "effective_change_rate_observed": 0.015002117330342585,
+  "effective_changes_observed": 1256559,
+  "exact_overlap": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/exact_overlap.csv",
+    "sha256": "d050133aae09be31e7a9186cb598bff7e636f2d75878c6ecacbcc9a8c62744ac"
+  },
+  "fasta_sha256": "a27a07a12a7dfa04b61ee64d697e4f5757f48ccd54754908fe61915a2576849d",
+  "is_smoke_test": false,
+  "noise_protocol": "resample_including_original_v1",
+  "noise_rate": 0.02,
+  "positions_eligible": 83758777,
+  "preparation_manifest": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/preparation_manifest.json",
+    "sha256": "c3f555c9a02c1d82ae92302c93bd0314a1231de20e692593ddc56b15900e6214"
+  },
+  "query_content_sha256": "94f673d30e2fd205a860bc642177d9d5f5e1cdf4ad697abba652c3896299ffb7",
+  "query_identity": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_identity.csv",
+    "sha256": "e2e472a3a9daafcfa6fc2eff628e9593b13d1d9f7eb78bebc6592ac615f3a0f3"
+  },
+  "query_ids_sha256": "a1ff6374e208583cfe4425f49834dc3aec5b0c99a6b514f4f59cdb0004445648",
+  "sampling_order": "Bernoulli position mask, then uniform A/C/G/T resample including original",
+  "seed": 42,
+  "seed_derivation": "sha256(seed:noise_rate:query_id) first 64 bits; numpy.default_rng",
+  "source_test": {
+    "path": "/home/mlima/workspace/cnn_kraken/processed_kraken_species_splited_parquet/test",
+    "sha256": "6d7186097e6d61d736b437d3ef54815b3e051937c1e10c6a57fddad2f2d465be"
+  },
+  "source_train": {
+    "path": "/home/mlima/workspace/cnn_kraken/processed_kraken_species_splited_parquet/train",
+    "sha256": "6a09ea59ef776bed1d274a2ce4e58c82430b5c50ef5de38dd4455f922fbe6586"
+  },
+  "tool_sequence_policy": "historical_padding_to_N_v1"
+}

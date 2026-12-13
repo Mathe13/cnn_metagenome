@@ -1,0 +1,54 @@
+{
+  "abstention_policy": "Kraken U/root => -1",
+  "baseline_protocol": "c03_paired_v1",
+  "class_order_sha256": "e9710b5ad9d74b6d2a8b6cd7177cf4a625cb92172edf4950f8fdf7dba55ffadc",
+  "command": [
+    "kraken2",
+    "--db",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/kraken_db",
+    "--threads",
+    "16",
+    "--confidence",
+    "0.0",
+    "--report",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/report_kraken2_noise_02.txt",
+    "--output",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/raw_kraken2_noise_02.txt",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_02.fasta"
+  ],
+  "completion": "COMPLETE",
+  "execution_details": {
+    "blast_max_hsps": null,
+    "blast_max_target_seqs": null,
+    "query_csv_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_02.csv",
+    "query_csv_sha256": "94f673d30e2fd205a860bc642177d9d5f5e1cdf4ad697abba652c3896299ffb7",
+    "query_fasta_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_02.fasta",
+    "query_fasta_sha256": "a27a07a12a7dfa04b61ee64d697e4f5757f48ccd54754908fe61915a2576849d",
+    "raw_output_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/raw_kraken2_noise_02.txt",
+    "raw_output_sha256": "2b3393227b647387a4d6b697563846909d450bcc6a2d94e363c6af5c9aa96063",
+    "report_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/report_kraken2_noise_02.txt",
+    "report_sha256": "b6e159b91a38dd5ae2648c994531da8dba6a5c269d4f6a4afd3ed5529bc5b126",
+    "threads": 16
+  },
+  "is_smoke_test": false,
+  "method": "Kraken2-flat",
+  "noise_protocol": "resample_including_original_v1",
+  "noise_rate": 0.02,
+  "output_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/predictions_Kraken2-flat_noise_02.csv",
+  "output_sha256": "09ce8891619be2ccdc865c7f5bc624e61cf3b1f568efebd82166ec87d8582758",
+  "query_manifest": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_manifest_noise_02.json",
+    "sha256": "2bf4fc35a577d0cba874ea623374fa5007bf9b7b230984da48448af51c7e4b54"
+  },
+  "reference": {
+    "database_build_manifest": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/database_build_manifest.json",
+      "sha256": "a6e5080c0d1d05ced3c21d349761e59b58e3ae53142cb0108635db3580afb9ae"
+    },
+    "database_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/kraken_db",
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/reference_manifest.json",
+    "sha256": "c2bf7378722ee10c0dcf7c208498e0ad7b5e0f095f2f88d3d576234fede2beed",
+    "source_reference_sha256": "6a09ea59ef776bed1d274a2ce4e58c82430b5c50ef5de38dd4455f922fbe6586"
+  },
+  "tool_version": "Kraken version 2.17.1"
+}

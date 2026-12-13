@@ -1,0 +1,51 @@
+{
+  "abstention_policy": "CNN dense top1/top5; no abstention",
+  "baseline_protocol": "c03_paired_v1",
+  "checkpoint": {
+    "path": "/home/mlima/workspace/cnn_kraken/checkpoint_transfer_species_conv/finetune_noise_7.pt",
+    "sha256": "6d31351a29d8285ced8ae5c2f97e9b1f639a2355a5e208910e1237187f7a0302"
+  },
+  "class_order_sha256": "e9710b5ad9d74b6d2a8b6cd7177cf4a625cb92172edf4950f8fdf7dba55ffadc",
+  "command": [
+    "scripts/run_c03_cnn_inference.py",
+    "--variant",
+    "convnext_noise_species",
+    "--queries",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_05.csv",
+    "--query-manifest",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_manifest_noise_05.json",
+    "--checkpoint",
+    "/home/mlima/workspace/cnn_kraken/checkpoint_transfer_species_conv/finetune_noise_7.pt",
+    "--reference-manifest",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/preparation_manifest.json",
+    "--output-dir",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results"
+  ],
+  "completion": "COMPLETE",
+  "execution_details": {
+    "batch_size": 256,
+    "class_count": 13683,
+    "device": "cuda",
+    "input_representation": "sequence strings encoded by viral_cnn.data.encoding to 512 A/C/G/T/null tokens",
+    "precision": "float32",
+    "query_csv_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_05.csv",
+    "query_csv_sha256": "b1b08d69774f370f42372495317d2270719db006b92f1d01342e821ff28f7ae3"
+  },
+  "is_smoke_test": false,
+  "method": "convnext_noise_species",
+  "model_variant": "convnext_noise_species",
+  "noise_protocol": "resample_including_original_v1",
+  "noise_rate": 0.05,
+  "output_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/predictions_convnext_noise_species_noise_05.csv",
+  "output_sha256": "6cd1d1efc4bf6080b6b3a57c3fcaf6fa20775977b6d08543410d2f7959d9d211",
+  "query_manifest": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_manifest_noise_05.json",
+    "sha256": "1fc27c878716ba3132dd1ed3426400c71d5f626bc4efd850a34f8f64e0ec90bf"
+  },
+  "reference": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/preparation_manifest.json",
+    "sha256": "c3f555c9a02c1d82ae92302c93bd0314a1231de20e692593ddc56b15900e6214",
+    "source_reference_sha256": "6a09ea59ef776bed1d274a2ce4e58c82430b5c50ef5de38dd4455f922fbe6586"
+  },
+  "tool_version": "torch 2.10.0.dev20250926+cu128"
+}
