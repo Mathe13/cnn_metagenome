@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol": "c04_stratified_fragment_v1",
+  "model": "convnext_genus",
+  "rank": "genus",
+  "checkpoint": "/home/mlima/workspace/cnn_kraken/checkpoint_genus_conv/best_convnext_classifier_fast_phase4_2.pt",
+  "split": "test",
+  "num_classes": 2702,
+  "nominal_noise_rate": 0.1,
+  "effective_noise_rate": 0.074941,
+  "noise_seed": 42,
+  "n": 816756,
+  "query_identity": "parquet_partition_sha256:row_ordinal",
+  "query_ids_sha256": "ad3955a2481b0f5f27b4871bf7c38ddcb039e00d2571315a0c8a75f68dd3e976",
+  "evidence_sha256": "3d4fedc3fc97c121f14fd0a185b7f40823c49623e509e922c4a630ef9bc9d48e",
+  "evidence_file": "convnext_genus_noise_0.1.parquet",
+  "columns": [
+    "query_id",
+    "truth_label",
+    "predicted_label",
+    "confidence",
+    "top5_hit"
+  ]
+}

@@ -1,0 +1,21 @@
+model_name,band_key,interval,class_count,percent,mean_confidence
+resnet_clean_species,band_0_to_50,"[0.00, 0.50)",13062,95.46,0.6762
+resnet_clean_species,band_50_to_80,"[0.50, 0.80)",617,4.51,0.8098
+resnet_clean_species,band_80_to_90,"[0.80, 0.90)",4,0.03,0.9323
+resnet_clean_species,band_90_to_100,"[0.90, 1.00]",0,0.0,0.0
+resnet_noise_species,band_0_to_50,"[0.00, 0.50)",11044,80.71,0.0702
+resnet_noise_species,band_50_to_80,"[0.50, 0.80)",2297,16.79,0.2355
+resnet_noise_species,band_80_to_90,"[0.80, 0.90)",336,2.46,0.4154
+resnet_noise_species,band_90_to_100,"[0.90, 1.00]",6,0.04,0.5043
+convnext_zero_species,band_0_to_50,"[0.00, 0.50)",8818,64.44,0.0748
+convnext_zero_species,band_50_to_80,"[0.50, 0.80)",3456,25.26,0.098
+convnext_zero_species,band_80_to_90,"[0.80, 0.90)",1167,8.53,0.1445
+convnext_zero_species,band_90_to_100,"[0.90, 1.00]",242,1.77,0.2273
+convnext_transfer_species,band_0_to_50,"[0.00, 0.50)",7679,56.12,0.091
+convnext_transfer_species,band_50_to_80,"[0.50, 0.80)",2862,20.92,0.1175
+convnext_transfer_species,band_80_to_90,"[0.80, 0.90)",2109,15.41,0.1343
+convnext_transfer_species,band_90_to_100,"[0.90, 1.00]",1033,7.55,0.2091
+convnext_noise_species,band_0_to_50,"[0.00, 0.50)",6915,50.54,0.1648
+convnext_noise_species,band_50_to_80,"[0.50, 0.80)",2358,17.23,0.2761
+convnext_noise_species,band_80_to_90,"[0.80, 0.90)",2039,14.9,0.3697
+convnext_noise_species,band_90_to_100,"[0.90, 1.00]",2371,17.33,0.5844

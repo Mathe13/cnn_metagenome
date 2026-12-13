@@ -1,0 +1,6 @@
+mean_h_species,max_h_species,mean_h_genus,mean_h_activation,mean_hierarchical_gap,n_samples,model_name
+0.5241,6.0987,0.3744,0.7443,0.1497,133235,resnet_clean_species
+6.0779,9.3633,2.5842,0.8656,3.4937,133235,resnet_noise_species
+5.6693,9.1216,2.3957,0.9582,3.2737,133235,convnext_zero_species
+5.817,9.1567,2.3864,0.9618,3.4306,133235,convnext_transfer_species
+3.8987,8.9755,1.4539,0.9628,2.4448,133235,convnext_noise_species

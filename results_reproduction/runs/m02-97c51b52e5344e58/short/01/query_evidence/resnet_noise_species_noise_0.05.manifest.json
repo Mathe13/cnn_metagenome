@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol": "c04_stratified_fragment_v1",
+  "model": "resnet_noise_species",
+  "rank": "species",
+  "checkpoint": "/home/mlima/workspace/cnn_kraken/checkpoint_finetune_resnet/finetune_noise_14.pt",
+  "split": "test",
+  "num_classes": 13683,
+  "nominal_noise_rate": 0.05,
+  "effective_noise_rate": 0.037516,
+  "noise_seed": 42,
+  "n": 1706270,
+  "query_identity": "parquet_partition_sha256:row_ordinal",
+  "query_ids_sha256": "93154a6e5441a673a419cb7c7b60650f62d16dbf850a437aa4ce991748c7192d",
+  "evidence_sha256": "d79e6ee0493c04f2ae8aa7a07f5edf91d0eb8bff796d2cadd107c82bc8d2ca4f",
+  "evidence_file": "resnet_noise_species_noise_0.05.parquet",
+  "columns": [
+    "query_id",
+    "truth_label",
+    "predicted_label",
+    "confidence",
+    "top5_hit"
+  ]
+}

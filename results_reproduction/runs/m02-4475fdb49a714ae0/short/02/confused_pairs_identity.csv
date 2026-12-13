@@ -1,0 +1,4 @@
+confusion_score,true_label,pred_label,species_true,species_pred,identity_percent,alignment_score
+0.1958,10476,10502,Cyclovirus gaaye,2009,61.6,90
+0.1879,12243,12215,Chilli leaf curl Multan alphasatellite,Tomato yellow leaf curl China alphasatellite,51.55,5
+0.1803,7991,9235,Clostridium phage phiCT19406B,Clostridium phage phiCTC2B,46.21,-30

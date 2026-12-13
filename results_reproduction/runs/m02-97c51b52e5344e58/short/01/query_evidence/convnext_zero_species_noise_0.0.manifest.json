@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol": "c04_stratified_fragment_v1",
+  "model": "convnext_zero_species",
+  "rank": "species",
+  "checkpoint": "/home/mlima/workspace/cnn_kraken/checkpoint_species_conv_zero/best_convnext_phase3_restarts_v2.pt",
+  "split": "test",
+  "num_classes": 13683,
+  "nominal_noise_rate": 0.0,
+  "effective_noise_rate": 0.0,
+  "noise_seed": 42,
+  "n": 1706270,
+  "query_identity": "parquet_partition_sha256:row_ordinal",
+  "query_ids_sha256": "93154a6e5441a673a419cb7c7b60650f62d16dbf850a437aa4ce991748c7192d",
+  "evidence_sha256": "c205a876184ce33ce35750078915c68ea14b74c66eefddb0b93faeab85bfab3d",
+  "evidence_file": "convnext_zero_species_noise_0.0.parquet",
+  "columns": [
+    "query_id",
+    "truth_label",
+    "predicted_label",
+    "confidence",
+    "top5_hit"
+  ]
+}

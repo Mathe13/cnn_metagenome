@@ -1,0 +1,217 @@
+{
+  "expected": 35,
+  "complete": 35,
+  "evidence_shards": 35,
+  "cells": [
+    {
+      "model": "resnet_clean_species",
+      "noise": 0.0,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_clean_species",
+      "noise": 0.02,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_clean_species",
+      "noise": 0.05,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_clean_species",
+      "noise": 0.1,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_clean_species",
+      "noise": 0.15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_noise_species",
+      "noise": 0.0,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_noise_species",
+      "noise": 0.02,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_noise_species",
+      "noise": 0.05,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_noise_species",
+      "noise": 0.1,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_noise_species",
+      "noise": 0.15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_zero_species",
+      "noise": 0.0,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_zero_species",
+      "noise": 0.02,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_zero_species",
+      "noise": 0.05,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_zero_species",
+      "noise": 0.1,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_zero_species",
+      "noise": 0.15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_transfer_species",
+      "noise": 0.0,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_transfer_species",
+      "noise": 0.02,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_transfer_species",
+      "noise": 0.05,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_transfer_species",
+      "noise": 0.1,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_transfer_species",
+      "noise": 0.15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_noise_species",
+      "noise": 0.0,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_noise_species",
+      "noise": 0.02,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_noise_species",
+      "noise": 0.05,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_noise_species",
+      "noise": 0.1,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_noise_species",
+      "noise": 0.15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_genus",
+      "noise": 0.0,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_genus",
+      "noise": 0.02,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_genus",
+      "noise": 0.05,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_genus",
+      "noise": 0.1,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "resnet_genus",
+      "noise": 0.15,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_genus",
+      "noise": 0.0,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_genus",
+      "noise": 0.02,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_genus",
+      "noise": 0.05,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_genus",
+      "noise": 0.1,
+      "status": "complete",
+      "reason": null
+    },
+    {
+      "model": "convnext_genus",
+      "noise": 0.15,
+      "status": "complete",
+      "reason": null
+    }
+  ]
+}

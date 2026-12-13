@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "protocol": "c04_stratified_fragment_v1",
+  "model": "resnet_clean_species",
+  "rank": "species",
+  "checkpoint": "/home/mlima/workspace/cnn_kraken_species/checkpoints/best_resnet_classifier__fast_phase4.pt",
+  "split": "test",
+  "num_classes": 13683,
+  "nominal_noise_rate": 0.1,
+  "effective_noise_rate": 0.074946,
+  "noise_seed": 42,
+  "n": 1706270,
+  "query_identity": "parquet_partition_sha256:row_ordinal",
+  "query_ids_sha256": "93154a6e5441a673a419cb7c7b60650f62d16dbf850a437aa4ce991748c7192d",
+  "evidence_sha256": "dd1d1d23e37279471580219633559ea006dd00ca293692a4d0fcc8b35028d134",
+  "evidence_file": "resnet_clean_species_noise_0.1.parquet",
+  "columns": [
+    "query_id",
+    "truth_label",
+    "predicted_label",
+    "confidence",
+    "top5_hit"
+  ]
+}

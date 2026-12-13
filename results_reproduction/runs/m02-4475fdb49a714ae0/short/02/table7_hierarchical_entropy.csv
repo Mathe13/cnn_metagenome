@@ -1,0 +1,6 @@
+mean_h_species,max_h_species,mean_h_activation,n_samples,mean_h_species_conditional,mean_h_genus_conditional,mean_gap_conditional,mean_excluded_prob_mass,n_total,n_truth_with_genus,n_truth_without_genus,model_name
+0.5241,6.0987,0.7443,133235,0.6546,0.5172,0.1374,0.0623,133235,75284,57951,resnet_clean_species
+6.0779,9.3633,0.8656,133235,6.152,4.7215,1.4305,0.4834,133235,75284,57951,resnet_noise_species
+5.6693,9.1216,0.9582,133235,6.0597,4.7777,1.2819,0.4649,133235,75284,57951,convnext_zero_species
+5.817,9.1567,0.9618,133235,6.224,4.8245,1.3995,0.4777,133235,75284,57951,convnext_transfer_species
+3.8987,8.9755,0.9628,133235,4.6655,3.5827,1.0829,0.4292,133235,75284,57951,convnext_noise_species
