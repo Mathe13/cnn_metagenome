@@ -7,6 +7,7 @@ import argparse
 import json
 import pickle
 import sys
+import time
 from pathlib import Path
 from typing import Iterator, Tuple
 
@@ -32,14 +33,23 @@ def _iter_reference_batches(ref_path: Path, batch_size: int) -> Iterator[Tuple[l
         files = sorted(ref_path.glob("*.parquet"))
         if not files:
             raise FileNotFoundError(f"No parquet partitions found under {ref_path}")
-        for part in files:
+        t0 = time.perf_counter()
+        total_rows = 0
+        for part_idx, part in enumerate(files, start=1):
             df = pd.read_parquet(part)
             seq_col = "sequence_padded" if "sequence_padded" in df.columns else "sequence"
             lbl_col = "label" if "label" in df.columns else "species_id"
             seqs = df[seq_col].astype(str).tolist()
             lbls = df[lbl_col].to_numpy(dtype=np.int64)
+            total_rows += len(seqs)
             for start in range(0, len(seqs), batch_size):
                 yield seqs[start : start + batch_size], lbls[start : start + batch_size]
+            if part_idx == 1 or part_idx % 16 == 0 or part_idx == len(files):
+                elapsed = time.perf_counter() - t0
+                print(
+                    f"[k-mer] Train partition {part_idx}/{len(files)} | rows={total_rows:,} | elapsed={elapsed:.1f}s",
+                    flush=True,
+                )
     elif ref_path.suffix.lower() == ".parquet":
         df = pd.read_parquet(ref_path)
         seq_col = "sequence_padded" if "sequence_padded" in df.columns else "sequence"
@@ -156,10 +166,13 @@ def main() -> int:
                     pickle.dump(clf, fh)
 
         query_seqs = queries["sequence"].astype(str).tolist()
+        print(f"[k-mer] Predicting {len(query_seqs):,} queries for {args.method} ({tag})...", flush=True)
+        t_pred = time.perf_counter()
         top5_parts = []
         for start in range(0, len(query_seqs), args.batch_size):
             top5_parts.append(clf.predict_top_k(query_seqs[start : start + args.batch_size], top_k=5))
         top5 = np.vstack(top5_parts) if top5_parts else np.empty((0, 5), dtype=np.int64)
+        print(f"[k-mer] Prediction complete in {time.perf_counter() - t_pred:.1f}s", flush=True)
 
         frame = queries[["query_id", "label"]].copy()
         frame["prediction"] = top5[:, 0].astype(int)

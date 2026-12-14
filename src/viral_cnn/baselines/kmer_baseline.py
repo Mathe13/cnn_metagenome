@@ -107,19 +107,48 @@ def extract_kmer_counts_matrix(sequences: Iterable[str], k: int = 6):
         raise ValueError(f"k must be >= 1, got {k}")
     from scipy import sparse
 
-    seq_list = list(sequences)
+    seq_list = [s.strip() for s in sequences]
     n_seqs = len(seq_list)
     num_kmers = 4 ** k
     if n_seqs == 0:
         return sparse.csr_matrix((0, num_kmers), dtype=np.float32)
 
+    # Fast 2D vectorized path when all sequences share the same length >= k (e.g. 512 bp)
+    first_len = len(seq_list[0])
+    if first_len >= k and all(len(s) == first_len for s in seq_list):
+        joined = "".join(seq_list).encode("ascii", errors="ignore")
+        if len(joined) == n_seqs * first_len:
+            arr = _BASE_LUT[np.frombuffer(joined, dtype=np.uint8).reshape(n_seqs, first_len)]
+            n_win = first_len - k + 1
+            bad = (arr < 0).astype(np.int32)
+            cs = np.empty((n_seqs, first_len + 1), dtype=np.int32)
+            cs[:, 0] = 0
+            np.cumsum(bad, axis=1, out=cs[:, 1:])
+            valid_win = (cs[:, k:] - cs[:, :n_win]) == 0
+
+            h = np.zeros((n_seqs, n_win), dtype=np.int32)
+            arr_pos = np.maximum(arr, 0).astype(np.int32, copy=False)
+            for offset in range(k):
+                h = (h << 2) | arr_pos[:, offset : offset + n_win]
+
+            r_idx, w_idx = np.nonzero(valid_win)
+            if r_idx.size == 0:
+                return sparse.csr_matrix((n_seqs, num_kmers), dtype=np.float32)
+            c_idx = h[r_idx, w_idx]
+            return sparse.csr_matrix(
+                (np.ones(r_idx.size, dtype=np.float32), (r_idx.astype(np.int32, copy=False), c_idx)),
+                shape=(n_seqs, num_kmers),
+                dtype=np.float32,
+            )
+
+    # Variable-length fallback
     weights = (4 ** np.arange(k - 1, -1, -1, dtype=np.int64))
     rows: list[np.ndarray] = []
     cols: list[np.ndarray] = []
     data: list[np.ndarray] = []
 
     for row_idx, raw_seq in enumerate(seq_list):
-        encoded = _BASE_LUT[np.frombuffer(raw_seq.strip().encode("ascii", errors="ignore"), dtype=np.uint8)]
+        encoded = _BASE_LUT[np.frombuffer(raw_seq.encode("ascii", errors="ignore"), dtype=np.uint8)]
         if encoded.size < k:
             continue
         windows = np.lib.stride_tricks.sliding_window_view(encoded, k)
@@ -235,14 +264,105 @@ class _BaseSklearnKmerClassifier:
 
 
 class KmerMultinomialNBClassifier(_BaseSklearnKmerClassifier):
-    """Streaming Multinomial Naive Bayes classifier on k-mer count vectors."""
+    """Streaming Multinomial Naive Bayes classifier on k-mer count vectors.
+
+    Uses sparse class-by-feature accumulation (avoiding sklearn's dense label_binarize
+    overhead for 13,683 classes) and computes log-probabilities lazily once before
+    prediction. Mathematically equivalent to sklearn.naive_bayes.MultinomialNB.
+    """
 
     def __init__(self, k: int = 6, alpha: float = 1.0):
         super().__init__(k=k)
-        from sklearn.naive_bayes import MultinomialNB
-
         self.alpha = float(alpha)
-        self._model = MultinomialNB(alpha=self.alpha)
+        self.classes_: Optional[np.ndarray] = None
+        self._class_to_idx: Dict[int, int] = {}
+        self._contiguous_zero_based: bool = False
+        self.class_count_: Optional[np.ndarray] = None
+        self.feature_count_: Optional[np.ndarray] = None
+        self._feature_log_prob_: Optional[np.ndarray] = None
+        self._class_log_prior_: Optional[np.ndarray] = None
+
+    def _init_classes(self, classes: np.ndarray) -> None:
+        uniq = np.unique(np.asarray(classes, dtype=np.int64))
+        self.classes_ = uniq
+        self._contiguous_zero_based = bool(
+            uniq.size > 0 and uniq[0] == 0 and uniq[-1] == uniq.size - 1 and np.array_equal(uniq, np.arange(uniq.size, dtype=np.int64))
+        )
+        self._class_to_idx = {} if self._contiguous_zero_based else {int(c): i for i, c in enumerate(uniq)}
+        self.class_count_ = np.zeros(uniq.size, dtype=np.float64)
+        self.feature_count_ = np.zeros((uniq.size, self.num_kmers), dtype=np.float64)
+        self._feature_log_prob_ = None
+        self._class_log_prior_ = None
+
+    def fit(self, sequences: Iterable[str], labels: Iterable[int]):
+        seq_list, lbl_arr = self._validate_xy(sequences, labels)
+        self._init_classes(lbl_arr)
+        return self.partial_fit(seq_list, lbl_arr)
+
+    def partial_fit(
+        self,
+        sequences: Iterable[str],
+        labels: Iterable[int],
+        classes: Optional[Iterable[int]] = None,
+    ):
+        from scipy import sparse
+
+        seq_list, lbl_arr = self._validate_xy(sequences, labels)
+        if self.classes_ is None:
+            if classes is None:
+                self._init_classes(lbl_arr)
+            else:
+                self._init_classes(np.asarray(list(classes), dtype=np.int64))
+
+        if len(seq_list) == 0:
+            return self
+
+        X, _ = self._transform(seq_list)
+        if self._contiguous_zero_based:
+            idx = lbl_arr
+        else:
+            idx = np.fromiter((self._class_to_idx[int(c)] for c in lbl_arr), dtype=np.int64, count=lbl_arr.size)
+
+        self.class_count_ += np.bincount(idx, minlength=self.classes_.size)
+        uniq_c, inv = np.unique(idx, return_inverse=True)
+        Y_T = sparse.csr_matrix(
+            (np.ones(idx.size, dtype=np.float32), (inv.astype(np.int32, copy=False), np.arange(idx.size, dtype=np.int32))),
+            shape=(uniq_c.size, idx.size),
+        )
+        self.feature_count_[uniq_c] += (Y_T @ X).toarray()
+        self._feature_log_prob_ = None
+        self._class_log_prior_ = None
+        return self
+
+    def _ensure_log_params(self) -> None:
+        if self.classes_ is None or self.feature_count_ is None or self.class_count_ is None:
+            raise RuntimeError("Classifier is not fitted")
+        if self._feature_log_prob_ is not None and self._class_log_prior_ is not None:
+            return
+        smoothed_fc = self.feature_count_ + self.alpha
+        smoothed_cc = smoothed_fc.sum(axis=1, keepdims=True)
+        self._feature_log_prob_ = (np.log(smoothed_fc) - np.log(smoothed_cc)).astype(np.float32)
+        total = float(self.class_count_.sum())
+        with np.errstate(divide="ignore"):
+            self._class_log_prior_ = np.log(self.class_count_ / total).astype(np.float32)
+
+    def predict_top_k(self, sequences: Iterable[str], top_k: int = 5) -> np.ndarray:
+        if top_k < 1:
+            raise ValueError(f"top_k must be >= 1, got {top_k}")
+        self._ensure_log_params()
+        X, valid_mask = self._transform(sequences)
+        n_samples = X.shape[0]
+        if n_samples == 0:
+            return np.empty((0, top_k), dtype=np.int64)
+        out = np.full((n_samples, top_k), -1, dtype=np.int64)
+        chunk_size = 2048
+        log_prob_T = self._feature_log_prob_.T
+        prior = self._class_log_prior_
+        for start in range(0, n_samples, chunk_size):
+            end = min(start + chunk_size, n_samples)
+            scores = np.asarray(X[start:end] @ log_prob_T, dtype=np.float32) + prior
+            out[start:end] = _scores_to_top_k(scores, self.classes_, valid_mask[start:end], top_k=top_k)
+        return out
 
 
 class KmerLogisticRegressionClassifier(_BaseSklearnKmerClassifier):
