@@ -1,0 +1,8 @@
+backbone_params,head_params,total_params,trainable_params,size_mb,gflops,avg_latency_ms,std_latency_ms,throughput_seq_sec,device_name,precision,pytorch_version,peak_vram_mb,model_name
+15955584,28036467,43992051,43992051,168.02,0.3519,5.0,0.03,6398.4,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,fp32,2.10.0.dev20250926+cu128,194.3,resnet_clean_species
+15955584,28036467,43992051,43992051,168.02,0.3519,5.05,0.05,6334.0,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,fp32,2.10.0.dev20250926+cu128,196.18,resnet_noise_species
+135977344,28036467,164013811,164013811,625.66,1.3121,4.31,1.11,7425.5,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,fp32,2.10.0.dev20250926+cu128,674.92,convnext_zero_species
+135977344,28036467,164013811,164013811,625.66,1.3121,3.98,0.03,8044.5,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,fp32,2.10.0.dev20250926+cu128,674.92,convnext_transfer_species
+135977344,28036467,164013811,164013811,625.66,1.3121,3.99,0.13,8018.7,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,fp32,2.10.0.dev20250926+cu128,674.92,convnext_noise_species
+15955584,5536398,21491982,21491982,82.19,0.1719,5.01,0.08,6382.8,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,fp32,2.10.0.dev20250926+cu128,111.24,resnet_genus
+135977344,5536398,141513742,141513742,539.83,1.1321,3.94,0.06,8120.7,NVIDIA RTX PRO 6000 Blackwell Workstation Edition,fp32,2.10.0.dev20250926+cu128,589.98,convnext_genus

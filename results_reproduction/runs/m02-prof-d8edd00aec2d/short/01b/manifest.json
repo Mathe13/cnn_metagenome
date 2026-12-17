@@ -1,0 +1,39 @@
+{
+  "protocol_id": "m02_benchmark_audit_v1",
+  "status": "COMPLETE",
+  "notebook_id": "short/01b",
+  "run_id": "m02-prof-d8edd00aec2d",
+  "is_smoke_test": false,
+  "timestamp_utc": "2026-12-13T16:53:15.641137+00:00",
+  "seed": 42,
+  "split_id": "profiling_synthetic_batch",
+  "population_id": "registered_7_models",
+  "git_commit": "b39954ec9ef6b18fd18f4a0b6c51a86ac7cddcdd",
+  "library_versions": {
+    "python": "3.12.9",
+    "torch": "2.10.0.dev20250926+cu128",
+    "numpy": "2.2.6",
+    "pandas": "2.3.2",
+    "cuda": "12.8",
+    "dask": "2025.7.0",
+    "cudf": "25.08.00",
+    "pyarrow": "19.0.1"
+  },
+  "configuration": {
+    "batch_size": 32,
+    "num_warmup": 5,
+    "num_runs": 20,
+    "use_amp": false
+  },
+  "inputs": [],
+  "checkpoints": {},
+  "outputs": [
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/m02-prof-d8edd00aec2d/short/01b/table2_profiling.csv",
+      "sha256": "882f3e4f202322ee15b353870ba72856f4d573cc5fd1bbc0909c6a88b7140407",
+      "size_bytes": 1410,
+      "quality": "observed",
+      "relative_path": "table2_profiling.csv"
+    }
+  ]
+}
