@@ -1,0 +1,48 @@
+# Configuration for Composition-Controlled Motif Perturbation Extension (Note 41)
+protocol_id: "c08_composition_controlled_motifs_v1"
+seed: 42
+n_repeats: 5
+batch_size: 256
+use_amp: false
+min_support: 5
+fdr_alpha: 0.05
+n_bootstrap: 500
+
+model_variants:
+  - resnet_clean_species
+  - resnet_noise_species
+  - convnext_zero_species
+  - convnext_transfer_species
+  - convnext_noise_species
+
+control_strategies:
+  - uniform_random
+  - gc_exact
+  - gc_relaxed
+  - complexity_exact
+  - complexity_relaxed
+  - joint_gc_complexity_exact
+  - joint_gc_complexity_relaxed
+  - mononucleotide_exact
+
+profiles:
+  smoke:
+    max_test_fragments: 64
+    is_smoke_test: true
+    purpose: "Offline implementation validation on synthetic fixtures"
+  pilot:
+    max_test_fragments: 2048
+    is_smoke_test: false
+    purpose: "Compatibility with historical nb07 and runtime/VRAM profiling"
+  extended:
+    max_test_fragments: 50000
+    is_smoke_test: false
+    purpose: "Broader taxonomic coverage and rare-motif support"
+  large:
+    max_test_fragments: 200000
+    is_smoke_test: false
+    purpose: "High-support rare-motif evaluation (manual opt-in)"
+  full:
+    max_test_fragments: null
+    is_smoke_test: false
+    purpose: "Exhaustive species test split (~1,706,270 fragments; manual opt-in)"
