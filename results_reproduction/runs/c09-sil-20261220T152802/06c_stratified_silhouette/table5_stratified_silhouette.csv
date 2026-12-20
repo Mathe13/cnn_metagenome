@@ -1,0 +1,16 @@
+Model,Variant_ID,Rank,Sampling_Strategy,Target_Sample_Size,Actual_Sample_Size,Total_Rows_In_Rank,Total_Classes_In_Rank,Sampled_Classes,Valid_Classes,Excluded_Singletons,Valid_Class_Rate,Rank_Class_Coverage,Evaluated_Embeddings,Retained_Sample_Rate,Silhouette_Score,Elapsed_Sec
+ResNet50,resnet_clean_species,Species,stratified,50000,41049,1706270,13683,13683,13683,0,1.0,1.0,41049,1.0,-0.1821770966053009,85.56
+ResNet50,resnet_clean_species,Genus,stratified,50000,48720,965554,2320,2320,2320,0,1.0,1.0,48720,1.0,-0.07683870196342468,82.23
+ResNet50,resnet_clean_species,Order,stratified,50000,40954,571447,68,68,68,0,1.0,1.0,40954,1.0,-0.030990222468972206,77.02
+ResNet50_F,resnet_noise_species,Species,stratified,50000,41049,1706270,13683,13683,13683,0,1.0,1.0,41049,1.0,-0.18364062905311584,72.27
+ResNet50_F,resnet_noise_species,Genus,stratified,50000,48720,965554,2320,2320,2320,0,1.0,1.0,48720,1.0,-0.09210256487131119,72.54
+ResNet50_F,resnet_noise_species,Order,stratified,50000,40954,571447,68,68,68,0,1.0,1.0,40954,1.0,-0.04015962406992912,65.37
+ConvNeXt_Z,convnext_zero_species,Species,stratified,50000,41049,1706270,13683,13683,13683,0,1.0,1.0,41049,1.0,-0.047029685229063034,41.16
+ConvNeXt_Z,convnext_zero_species,Genus,stratified,50000,48720,965554,2320,2320,2320,0,1.0,1.0,48720,1.0,-0.01566638983786106,38.45
+ConvNeXt_Z,convnext_zero_species,Order,stratified,50000,40954,571447,68,68,68,0,1.0,1.0,40954,1.0,-0.007597472984343767,33.66
+ConvNeXt_T,convnext_transfer_species,Species,stratified,50000,41049,1706270,13683,13683,13683,0,1.0,1.0,41049,1.0,-0.03589260205626488,39.04
+ConvNeXt_T,convnext_transfer_species,Genus,stratified,50000,48720,965554,2320,2320,2320,0,1.0,1.0,48720,1.0,-0.0107594458386302,38.13
+ConvNeXt_T,convnext_transfer_species,Order,stratified,50000,40954,571447,68,68,68,0,1.0,1.0,40954,1.0,-0.0039987824857234955,35.46
+ConvNeXt_F,convnext_noise_species,Species,stratified,50000,41049,1706270,13683,13683,13683,0,1.0,1.0,41049,1.0,-0.0376712866127491,38.66
+ConvNeXt_F,convnext_noise_species,Genus,stratified,50000,48720,965554,2320,2320,2320,0,1.0,1.0,48720,1.0,-0.01017087884247303,39.31
+ConvNeXt_F,convnext_noise_species,Order,stratified,50000,40954,571447,68,68,68,0,1.0,1.0,40954,1.0,-0.0038457484915852547,35.72

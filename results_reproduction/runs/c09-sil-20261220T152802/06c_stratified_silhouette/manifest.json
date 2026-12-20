@@ -1,0 +1,258 @@
+{
+  "notebook_id": "short/06c",
+  "timestamp_utc": "2026-12-20T18:51:30.480577+00:00",
+  "git_commit": "743126643516eee74b0ccb1c88952d1193f6d4a4",
+  "seed": 42,
+  "data_root": "/home/mlima/workspace/cnn_metagenome/notebooks/reproduction/short/short/06c",
+  "is_smoke_test": false,
+  "device": "cuda",
+  "library_versions": {
+    "python": "3.12.9",
+    "torch": "2.10.0.dev20250926+cu128",
+    "numpy": "2.2.6",
+    "pandas": "2.3.2",
+    "cuda": "12.8",
+    "dask": "2025.7.0",
+    "cudf": "25.08.00",
+    "pyarrow": "19.0.1"
+  },
+  "checkpoints": {},
+  "input_files": [
+    "/home/mlima/workspace/cnn_kraken/data_taxonomy_parquet/main_taxonomy_hybrid_ictv_ncbi.parquet",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_resnet_clean_species_test_9e7f016f5ce08a173c8cefb1768ef0e78637c4bdf0d07cb7807a5bafee9cb792.parquet",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_resnet_noise_species_test_472260c52d440315766132a5e15370748015c692df2b77911f5b2d4e5657e4f8.parquet",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_zero_species_test_511e63cf37df03921270b49181eef8609672c5cda9ad104e223b6290bd33b062.parquet",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_transfer_species_test_45f002de33bb1e3b446e5f866b35db1b2e5b8f5784db03f5080bb5db9ce13808.parquet",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_noise_species_test_2d3577631399165ceb23f2160607b971a12c4efdff122ca4c863165604a4eafa.parquet",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/manifest.json"
+  ],
+  "metrics_summary": {
+    "models_evaluated": 5,
+    "ranks": [
+      "Species",
+      "Genus",
+      "Order"
+    ],
+    "strategies": [
+      "stratified",
+      "random"
+    ],
+    "target_sample_size": 50000,
+    "rows_written": 30
+  },
+  "schema_version": 1,
+  "run_id": "c09-sil-20261220T152802",
+  "configuration": {
+    "protocol": "c09_stratified_silhouette_v1",
+    "source_dir": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy",
+    "seed": 42,
+    "max_samples": 50000,
+    "chunk_size": 1024,
+    "embedding_sha256s": {
+      "resnet_clean_species": "ec431e1fb5dcd81c84e0baff43efa34851aa67f68549d028f4198f07ae9640f2",
+      "resnet_noise_species": "2fe867f36ef2ede33787b30443e007b7ecc20d5e9a418b2d9274b3b2e7d83888",
+      "convnext_zero_species": "abb6eb3091bd8a69564e9d757d4906aa6b7aae4b5a2b8d8966e2623896128ee9",
+      "convnext_transfer_species": "8d1e636c834a0897e0d349a3c69d1210fae3f85ab8635f7bf6fd2f814f6afea2",
+      "convnext_noise_species": "f1c5a175d08388d253e2321c248ec06d9351ccf66cd1a9fc7e7ebfa23874ebc0"
+    },
+    "device": "cuda",
+    "command": "jupyter notebook short/06c"
+  },
+  "evidence": {
+    "status": "observed",
+    "inputs": [
+      {
+        "path": "/home/mlima/workspace/cnn_kraken/data_taxonomy_parquet/main_taxonomy_hybrid_ictv_ncbi.parquet",
+        "sha256": "a062cafffa378e4a54c24c9280503f1a39ff0d57198190f7cffd48d07be6dd4c",
+        "size_bytes": 1044163,
+        "quality": "observed"
+      },
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_resnet_clean_species_test_9e7f016f5ce08a173c8cefb1768ef0e78637c4bdf0d07cb7807a5bafee9cb792.parquet",
+        "sha256": "ec431e1fb5dcd81c84e0baff43efa34851aa67f68549d028f4198f07ae9640f2",
+        "size_bytes": 8622814272,
+        "quality": "observed"
+      },
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_resnet_noise_species_test_472260c52d440315766132a5e15370748015c692df2b77911f5b2d4e5657e4f8.parquet",
+        "sha256": "2fe867f36ef2ede33787b30443e007b7ecc20d5e9a418b2d9274b3b2e7d83888",
+        "size_bytes": 13753059723,
+        "quality": "observed"
+      },
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_zero_species_test_511e63cf37df03921270b49181eef8609672c5cda9ad104e223b6290bd33b062.parquet",
+        "sha256": "abb6eb3091bd8a69564e9d757d4906aa6b7aae4b5a2b8d8966e2623896128ee9",
+        "size_bytes": 16073867145,
+        "quality": "observed"
+      },
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_transfer_species_test_45f002de33bb1e3b446e5f866b35db1b2e5b8f5784db03f5080bb5db9ce13808.parquet",
+        "sha256": "8d1e636c834a0897e0d349a3c69d1210fae3f85ab8635f7bf6fd2f814f6afea2",
+        "size_bytes": 16080116710,
+        "quality": "observed"
+      },
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_noise_species_test_2d3577631399165ceb23f2160607b971a12c4efdff122ca4c863165604a4eafa.parquet",
+        "sha256": "f1c5a175d08388d253e2321c248ec06d9351ccf66cd1a9fc7e7ebfa23874ebc0",
+        "size_bytes": 16081563673,
+        "quality": "observed"
+      },
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/manifest.json",
+        "sha256": "83d65b901b30fe0a9599e218cbe12086ad3e577334cd7dcf4cf8461be4dec5c5",
+        "size_bytes": 670423,
+        "quality": "observed"
+      }
+    ],
+    "quality": "observed"
+  },
+  "outputs": [
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_resnet_clean_species_species.csv",
+      "sha256": "5506020e8ab79d01112bf6b0073253ddac4e2ae24208c9d9844836eab0dd6c03",
+      "size_bytes": 520272,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_resnet_clean_species_genus.csv",
+      "sha256": "a271fac8b061352f922e2f70764359785ebc2306828d4c0bf614f9e21a027ecd",
+      "size_bytes": 85469,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_resnet_clean_species_order.csv",
+      "sha256": "6855685c5d119270ad54253706ef073adb9f5cef2d4d7a5cb615f88cb06eeafd",
+      "size_bytes": 2556,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_resnet_noise_species_species.csv",
+      "sha256": "90f5c6d44dd63afa07fe3d9fbacbb7c93801d2ed5ed0c2de513fd1b5d48b39cd",
+      "size_bytes": 520099,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_resnet_noise_species_genus.csv",
+      "sha256": "82c1d33ef69c54339f898796480510af648e513581f8637227443590459e8487",
+      "size_bytes": 85238,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_resnet_noise_species_order.csv",
+      "sha256": "ef875713a6a2376b0348571bf9cc9bcdb4d90693c5b0b648d60a0af4918e821b",
+      "size_bytes": 2547,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_zero_species_species.csv",
+      "sha256": "7401c418a2f3fd8d67669717bc5790565c9b02637fffd9e3651a67040cadd74a",
+      "size_bytes": 524118,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_zero_species_genus.csv",
+      "sha256": "ff538a28564fbc83cb6e3c4e7ad8c1efc5da0ebfa8506f7c71f09bb735e63d21",
+      "size_bytes": 86049,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_zero_species_order.csv",
+      "sha256": "c81e057e11464d48956dc60c693ebae53f79c16d0d1fdf0e88079c3cdaf25fef",
+      "size_bytes": 2555,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_transfer_species_species.csv",
+      "sha256": "b874f0302147c7c13c57a4ec16ac17feb7f904de7265b0b187e0b0d0a8d2333a",
+      "size_bytes": 524939,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_transfer_species_genus.csv",
+      "sha256": "ad0030c6324740edc23777cffa2712d9f10a38f9610e6cac015520a37cc39237",
+      "size_bytes": 85981,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_transfer_species_order.csv",
+      "sha256": "83ba83918282f98d5d2a55a47410173d74f77ed77fbdaa58a28990012e5eafad",
+      "size_bytes": 2553,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_noise_species_species.csv",
+      "sha256": "40ed957aa5dba5cd488f0ba28c0873c96b2c961b2b09db420775fa97b329a66c",
+      "size_bytes": 524753,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_noise_species_genus.csv",
+      "sha256": "7bfa955886b3c62682d7fa69645f05674971439823baf25f557cf6acc452b327",
+      "size_bytes": 85904,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/per_cluster_silhouette_convnext_noise_species_order.csv",
+      "sha256": "442bcda09a7a97f8a4c4734b351e576b04618666e64cb1dc64632deaa8fe8834",
+      "size_bytes": 2554,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/table5_stratified_silhouette.csv",
+      "sha256": "d18770ba6bc6f9d96a7ac22624b99b98b5662e4bfe73e5581dcac0fac2384ab8",
+      "size_bytes": 2249,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-sil-20261220T152802/06c_stratified_silhouette/silhouette_comparison_random_vs_stratified.csv",
+      "sha256": "8393d3decdd2cba6679bad73e63cef5933606df22ae3c7865904192a5c2a29d0",
+      "size_bytes": 4504,
+      "quality": "observed"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/mlima/workspace/cnn_kraken/data_taxonomy_parquet/main_taxonomy_hybrid_ictv_ncbi.parquet",
+      "sha256": "a062cafffa378e4a54c24c9280503f1a39ff0d57198190f7cffd48d07be6dd4c",
+      "size_bytes": 1044163,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_resnet_clean_species_test_9e7f016f5ce08a173c8cefb1768ef0e78637c4bdf0d07cb7807a5bafee9cb792.parquet",
+      "sha256": "ec431e1fb5dcd81c84e0baff43efa34851aa67f68549d028f4198f07ae9640f2",
+      "size_bytes": 8622814272,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_resnet_noise_species_test_472260c52d440315766132a5e15370748015c692df2b77911f5b2d4e5657e4f8.parquet",
+      "sha256": "2fe867f36ef2ede33787b30443e007b7ecc20d5e9a418b2d9274b3b2e7d83888",
+      "size_bytes": 13753059723,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_zero_species_test_511e63cf37df03921270b49181eef8609672c5cda9ad104e223b6290bd33b062.parquet",
+      "sha256": "abb6eb3091bd8a69564e9d757d4906aa6b7aae4b5a2b8d8966e2623896128ee9",
+      "size_bytes": 16073867145,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_transfer_species_test_45f002de33bb1e3b446e5f866b35db1b2e5b8f5784db03f5080bb5db9ce13808.parquet",
+      "sha256": "8d1e636c834a0897e0d349a3c69d1210fae3f85ab8635f7bf6fd2f814f6afea2",
+      "size_bytes": 16080116710,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/features_convnext_noise_species_test_2d3577631399165ceb23f2160607b971a12c4efdff122ca4c863165604a4eafa.parquet",
+      "sha256": "f1c5a175d08388d253e2321c248ec06d9351ccf66cd1a9fc7e7ebfa23874ebc0",
+      "size_bytes": 16081563673,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c09-20261122T165714316366/06_ictv_latent_space_and_hierarchy/manifest.json",
+      "sha256": "83d65b901b30fe0a9599e218cbe12086ad3e577334cd7dcf4cf8461be4dec5c5",
+      "size_bytes": 670423,
+      "quality": "observed"
+    }
+  ],
+  "git_dirty": true
+}
