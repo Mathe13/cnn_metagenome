@@ -396,6 +396,158 @@ def match_control_for_strategy(
 # 5. Occurrence index & mandatory control availability audit (Sections 6, 9)
 # ---------------------------------------------------------------------------
 
+def _precompute_fragment_windows(
+    seq_tokens: np.ndarray,
+    k: int = 7,
+    need_shannon: bool = False,
+) -> Dict[str, np.ndarray]:
+    """Precompute canonical validity, A/C/G/T counts, GC, max_run, and base-4 code once per fragment."""
+    L = len(seq_tokens)
+    n_w = max(0, L - k + 1)
+    if n_w == 0:
+        empty_i = np.empty(0, dtype=np.int8)
+        return {
+            "n_w": np.int64(0),
+            "valid": np.empty(0, dtype=bool),
+            "c_a": empty_i, "c_c": empty_i, "c_g": empty_i, "c_t": empty_i,
+            "gc": empty_i, "max_run": empty_i,
+            "code": np.empty(0, dtype=np.int32),
+            "entropy": np.empty(0, dtype=np.float32),
+        }
+
+    windows = np.lib.stride_tricks.sliding_window_view(seq_tokens, k)  # (n_w, k)
+    valid = np.all((windows >= 0) & (windows < 4), axis=1)
+    c_a = np.sum(windows == 0, axis=1, dtype=np.int8)
+    c_c = np.sum(windows == 1, axis=1, dtype=np.int8)
+    c_g = np.sum(windows == 2, axis=1, dtype=np.int8)
+    c_t = np.sum(windows == 3, axis=1, dtype=np.int8)
+    gc = (c_c + c_g).astype(np.int8)
+
+    cur_run = np.ones(n_w, dtype=np.int8)
+    max_run = np.ones(n_w, dtype=np.int8)
+    for j in range(1, k):
+        same = windows[:, j] == windows[:, j - 1]
+        cur_run = np.where(same, cur_run + 1, 1)
+        max_run = np.maximum(max_run, cur_run)
+
+    # Base-4 integer encoding for fast exact-motif inequality check in mononucleotide_exact
+    safe_w = np.where(valid[:, None], windows, 0).astype(np.int32)
+    powers = (4 ** np.arange(k - 1, -1, -1, dtype=np.int32))
+    code = safe_w @ powers
+
+    if need_shannon:
+        ent = np.zeros(n_w, dtype=np.float32)
+        for cnt in (c_a, c_c, c_g, c_t):
+            p = cnt.astype(np.float32) / float(k)
+            nz = p > 0
+            ent[nz] -= p[nz] * np.log2(p[nz])
+    else:
+        ent = np.empty(0, dtype=np.float32)
+
+    return {
+        "n_w": np.int64(n_w),
+        "valid": valid,
+        "c_a": c_a, "c_c": c_c, "c_g": c_g, "c_t": c_t,
+        "gc": gc, "max_run": max_run, "code": code, "entropy": ent,
+    }
+
+
+def _motif_to_base4_code(motif: str) -> int:
+    code = 0
+    for ch in motif:
+        code = (code << 2) | BASE_TO_IDX[ch]
+    return code
+
+
+def _match_control_vectorized(
+    q_props: Dict[str, Any],
+    q_code: int,
+    fw: Dict[str, np.ndarray],
+    allowed: np.ndarray,
+    n_total: int,
+    strategy: str,
+    rng: np.random.Generator,
+    shannon_tol: float = 0.1,
+) -> ControlMatchResult:
+    """Vectorized NumPy control matching strictly equivalent to match_control_for_strategy."""
+    if n_total == 0:
+        return ControlMatchResult(strategy, None, "unavailable", 0, 0)
+
+    q_gc = q_props["gc_count"]
+    q_run = q_props["max_homopolymer_run"]
+    q_ent = q_props["shannon_entropy_bits"]
+
+    def _pick(indices: np.ndarray, quality: str) -> ControlMatchResult:
+        s = int(indices[int(rng.integers(0, len(indices)))])
+        return ControlMatchResult(
+            strategy=strategy,
+            start=s,
+            match_quality=quality,
+            n_candidates_total=n_total,
+            n_eligible_for_strategy=int(len(indices)),
+            gc_diff=abs(int(fw["gc"][s]) - q_gc),
+            complexity_diff=abs(int(fw["max_run"][s]) - q_run),
+            shannon_diff=abs(float(fw["entropy"][s]) - q_ent) if len(fw["entropy"]) else float("nan"),
+        )
+
+    if strategy == "uniform_random":
+        return _pick(np.flatnonzero(allowed), "exact")
+
+    if strategy == "gc_exact":
+        idx = np.flatnonzero(allowed & (fw["gc"] == q_gc))
+        return _pick(idx, "exact") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    if strategy == "gc_relaxed":
+        idx = np.flatnonzero(allowed & (fw["gc"] == q_gc))
+        if len(idx):
+            return _pick(idx, "exact")
+        idx = np.flatnonzero(allowed & (np.abs(fw["gc"].astype(np.int16) - q_gc) == 1))
+        return _pick(idx, "relaxed") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    if strategy == "complexity_exact":
+        idx = np.flatnonzero(allowed & (fw["max_run"] == q_run))
+        return _pick(idx, "exact") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    if strategy == "complexity_relaxed":
+        idx = np.flatnonzero(allowed & (fw["max_run"] == q_run))
+        if len(idx):
+            return _pick(idx, "exact")
+        idx = np.flatnonzero(allowed & (np.abs(fw["max_run"].astype(np.int16) - q_run) == 1))
+        return _pick(idx, "relaxed") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    if strategy == "shannon_matched":
+        idx = np.flatnonzero(allowed & (np.abs(fw["entropy"] - q_ent) <= shannon_tol))
+        return _pick(idx, "exact") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    if strategy == "joint_gc_complexity_exact":
+        idx = np.flatnonzero(allowed & (fw["gc"] == q_gc) & (fw["max_run"] == q_run))
+        return _pick(idx, "exact") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    if strategy == "joint_gc_complexity_relaxed":
+        idx = np.flatnonzero(allowed & (fw["gc"] == q_gc) & (fw["max_run"] == q_run))
+        if len(idx):
+            return _pick(idx, "exact")
+        idx = np.flatnonzero(
+            allowed
+            & (np.abs(fw["gc"].astype(np.int16) - q_gc) <= 1)
+            & (np.abs(fw["max_run"].astype(np.int16) - q_run) <= 1)
+        )
+        return _pick(idx, "relaxed") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    if strategy == "mononucleotide_exact":
+        idx = np.flatnonzero(
+            allowed
+            & (fw["code"] != q_code)
+            & (fw["c_a"] == q_props["count_A"])
+            & (fw["c_c"] == q_props["count_C"])
+            & (fw["c_g"] == q_props["count_G"])
+            & (fw["c_t"] == q_props["count_T"])
+        )
+        return _pick(idx, "exact") if len(idx) else ControlMatchResult(strategy, None, "unavailable", n_total, 0)
+
+    raise ValueError(f"Unknown control strategy: {strategy}")
+
+
 def build_occurrence_and_eligibility_tables(
     sequences: np.ndarray,
     labels: np.ndarray,
@@ -410,28 +562,46 @@ def build_occurrence_and_eligibility_tables(
     seq_tensor = torch.from_numpy(np.asarray(sequences, dtype=np.int64))
     occ_map = scan_motif_occurrences(seq_tensor, all_unique_motifs)
 
+    need_shannon = "shannon_matched" in control_strategies
+    motif_props_cache = {m: sequence_properties(m) for m in all_unique_motifs}
+    motif_code_cache = {m: _motif_to_base4_code(m) for m in all_unique_motifs}
+    frag_windows_cache: Dict[int, Dict[str, np.ndarray]] = {}
+
     occurrence_rows: List[Dict[str, Any]] = []
     eligibility_rows: List[Dict[str, Any]] = []
     pair_plans: Dict[Tuple[str, str], Dict[str, Any]] = {}
 
     for motif in all_unique_motifs:
         hits_per_seq = occ_map.get(motif, [])
+        q_props = motif_props_cache[motif]
+        q_code = motif_code_cache[motif]
         for seq_idx, starts in enumerate(hits_per_seq):
             if not starts:
                 continue
             fid = str(fragment_ids[seq_idx])
             sp = int(labels[seq_idx])
-            seq_np = np.asarray(sequences[seq_idx], dtype=np.int64)
 
-            # Deterministically choose one occurrence for perturbation
+            # Precompute fragment window properties once per fragment (cached across motifs)
+            fw = frag_windows_cache.get(seq_idx)
+            if fw is None:
+                fw = _precompute_fragment_windows(np.asarray(sequences[seq_idx], dtype=np.int64), k=k, need_shannon=need_shannon)
+                frag_windows_cache[seq_idx] = fw
+
             occ_rng = np.random.default_rng(deterministic_seed_from_key("occ_pick", seed, fid, motif))
             chosen_motif_start = int(starts[int(occ_rng.integers(0, len(starts)))])
 
-            cand_windows = enumerate_non_overlapping_canonical_windows(seq_np, starts, k=k)
+            n_w = int(fw["n_w"])
+            allowed = fw["valid"].copy()
+            for st in starts:
+                lo = max(0, int(st) - k + 1)
+                hi = min(n_w, int(st) + k)
+                allowed[lo:hi] = False
+            n_total = int(np.count_nonzero(allowed))
+
             ctrl_matches: Dict[str, ControlMatchResult] = {}
             for strat in control_strategies:
                 c_rng = np.random.default_rng(deterministic_seed_from_key("ctrl_pick", seed, fid, motif, strat))
-                res = match_control_for_strategy(motif, cand_windows, strat, c_rng)
+                res = _match_control_vectorized(q_props, q_code, fw, allowed, n_total, strat, c_rng)
                 ctrl_matches[strat] = res
                 eligibility_rows.append({
                     "fragment_id": fid,
@@ -457,9 +627,9 @@ def build_occurrence_and_eligibility_tables(
                 "motif": motif,
                 "n_occurrences": int(len(starts)),
                 "chosen_motif_start": chosen_motif_start,
-                "n_canonical_control_candidates": int(len(cand_windows)),
+                "n_canonical_control_candidates": n_total,
                 "n_uniform_eligible": int(ctrl_matches["uniform_random"].n_eligible_for_strategy)
-                if "uniform_random" in ctrl_matches else int(len(cand_windows)),
+                if "uniform_random" in ctrl_matches else n_total,
             })
 
             pair_plans[(fid, motif)] = {
