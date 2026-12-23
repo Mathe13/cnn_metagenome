@@ -1,0 +1,4 @@
+taxonomic_rank,initial_species_classes,mapped_species_classes,excluded_species_classes,rank_classes_available,eligible_fragments,excluded_fragments,knn_reference_n,knn_query_n,knn_valid_classes,silhouette_stratified_n,silhouette_stratified_classes,silhouette_random50k_n,silhouette_random50k_classes,linear_probe_test_n,hierarchical_corr_parent_groups_c09,source_run_id,evidence_status
+Species,13683,13683,0,13683,1706270,0,1364993,341277,13683,41049,13683,48725,12053,1706270.0,,c09-20261122T165714316366 + c09-sil-20261220T152802,VERIFIED_EXECUTED
+Genus,13683,7746,5937,2320,965554,740716,772429,193125,2320,48720,2320,49988,2304,,582.0,c09-20261122T165714316366 + c09-sil-20261220T152802,VERIFIED_EXECUTED
+Order,13683,4583,9100,68,571447,1134823,457159,114288,68,40954,68,50000,68,,46.0,c09-20261122T165714316366 + c09-sil-20261220T152802,VERIFIED_EXECUTED
