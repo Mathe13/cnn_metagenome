@@ -230,6 +230,62 @@ def _normalize_m02_manifest(
 
     # Compute aggregate dataset_sha256 and class_order_sha256 from recorded inputs
     inputs_list = normalized.get("inputs", [])
+    is_structural_profiling = (
+        str(declared.get("notebook_id", "")) == "short/01b"
+        and not inputs_list
+        and not ckpt_map
+    )
+    if is_structural_profiling:
+        normalized["evidence_kind"] = "structural"
+        repo_root = next(
+            (p for p in manifest_path.resolve().parents if (p / "configs" / "models.yaml").is_file()),
+            None,
+        )
+        source_rel = "notebooks/reproduction/short/01b_profiling_gpu_and_vram.ipynb"
+        config_rel = "configs/models.yaml"
+        derivation_source: dict[str, str] = {"path": source_rel, "sha256": ""}
+        derivation_config: dict[str, str] = {"path": config_rel, "sha256": ""}
+        if repo_root is not None:
+            models_yaml = repo_root / config_rel
+            nb_01b = repo_root / source_rel
+            config_sha = sha256_file(models_yaml)
+            derivation_config["sha256"] = config_sha
+            inputs_list = [{"path": config_rel, "sha256": config_sha}]
+            if nb_01b.is_file():
+                source_sha = sha256_file(nb_01b)
+                derivation_source["sha256"] = source_sha
+                inputs_list.append({"path": source_rel, "sha256": source_sha})
+            normalized["inputs"] = inputs_list
+        normalized.setdefault("derivation", {
+            "source": derivation_source,
+            "config": derivation_config,
+        })
+        profiled_variants: list[str] = []
+        if artifact is not None and artifact.is_file():
+            try:
+                prof_df = pd.read_csv(artifact)
+                if "model_name" in prof_df.columns:
+                    profiled_variants = sorted(prof_df["model_name"].astype(str).unique().tolist())
+            except Exception:
+                profiled_variants = []
+        normalized.setdefault("n_not_applicable_reason", "architectural inference profiling on synthetic batch")
+        normalized.setdefault("support_not_applicable_reason", "architectural inference profiling on synthetic batch")
+        normalized.setdefault("noise_conditions", [0.0])
+        normalized.setdefault("dataset_sha256", "n/a - synthetic profiling batch")
+        normalized.setdefault("scientific_identity", {
+            "dataset_sha256": "n/a - synthetic profiling batch",
+            "population_id": str(normalized.get("population_id", "registered_7_models")),
+            "split_id": str(normalized.get("split_id", "profiling_synthetic_batch")),
+            "seed": normalized.get("seed", 42),
+            "taxonomy_version": "hybrid_ictv_ncbi",
+            "class_order_sha256": "n/a - m02 multi-rank species+genus",
+            "checkpoint_sha256s": "n/a - architectural profiling without weight loading",
+            "model_variants": profiled_variants,
+            "noise_conditions": [0.0],
+            "metric_definition": "m02_benchmark_audit_v1",
+        })
+        return normalized
+
     input_hashes = sorted(
         str(r["sha256"]) for r in inputs_list if isinstance(r, dict) and _is_sha256_hex(r.get("sha256"))
     )

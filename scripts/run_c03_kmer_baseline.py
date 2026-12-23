@@ -76,7 +76,7 @@ def _build_classifier(method: str, k: int, alpha: float, seed: int):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--method", choices=("Kmer-MultinomialNB", "Kmer-LogisticRegression"), required=True)
-    parser.add_argument("--train-reference", type=Path, required=True)
+    parser.add_argument("--train-reference", type=Path, default=None)
     parser.add_argument("--queries", type=Path, required=True)
     parser.add_argument("--query-manifest", type=Path, required=True)
     parser.add_argument("--reference-manifest", type=Path, required=True)
@@ -87,13 +87,31 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--num-classes", type=int, default=13683)
     parser.add_argument("--model-cache", type=Path, default=None)
+    parser.add_argument(
+        "--cache-only",
+        action="store_true",
+        help="Require an existing --model-cache file and refuse to retrain from --train-reference.",
+    )
+    parser.add_argument(
+        "--resume-incomplete",
+        action="store_true",
+        help="Allow replacing an existing manifest whose completion is not COMPLETE (e.g. RUNNING or FAILED).",
+    )
     args = parser.parse_args()
 
     for path in (args.queries, args.query_manifest, args.reference_manifest):
         if not path.is_file():
             raise FileNotFoundError(path)
-    if not args.train_reference.exists() and not (args.model_cache and args.model_cache.is_file()):
-        raise FileNotFoundError(args.train_reference)
+    if args.cache_only:
+        if not (args.model_cache and args.model_cache.is_file()):
+            raise FileNotFoundError(
+                f"--cache-only requires an existing cached model file: {args.model_cache}"
+            )
+    elif not (args.model_cache and args.model_cache.is_file()):
+        if args.train_reference is None or not args.train_reference.exists():
+            raise FileNotFoundError(
+                f"Training reference not found and no cached model available: {args.train_reference}"
+            )
 
     qmeta = json.loads(args.query_manifest.read_text(encoding="utf-8"))
     if qmeta.get("baseline_protocol") != "c03_paired_v1" or qmeta.get("noise_protocol") != "resample_including_original_v1":
@@ -115,8 +133,21 @@ def main() -> int:
     manifest_path = args.output_dir / f"manifest_{args.method}_{tag}.json"
     normalized_path = args.output_dir / f"predictions_{args.method}_{tag}.csv"
     if normalized_path.exists() or manifest_path.exists():
-        raise FileExistsError(
-            f"Refusing to overwrite C03 condition output under {args.output_dir}; use a fresh run namespace"
+        can_resume = False
+        if args.resume_incomplete and manifest_path.is_file():
+            try:
+                existing_meta = json.loads(manifest_path.read_text(encoding="utf-8"))
+                if existing_meta.get("completion") != "COMPLETE":
+                    can_resume = True
+            except Exception:
+                can_resume = False
+        if not can_resume:
+            raise FileExistsError(
+                f"Refusing to overwrite C03 condition output under {args.output_dir}; use a fresh run namespace"
+            )
+        print(
+            f"[k-mer] Resuming incomplete condition {tag} (previous manifest status != COMPLETE)",
+            flush=True,
         )
 
     ref_meta = json.loads(args.reference_manifest.read_text(encoding="utf-8"))
@@ -143,11 +174,15 @@ def main() -> int:
     )
 
     try:
+        model_cache_sha = None
         if args.model_cache and args.model_cache.is_file():
             log_artifact_path("C03 k-mer cached model", args.model_cache)
+            model_cache_sha = sha256_file(args.model_cache)
             with args.model_cache.open("rb") as fh:
                 clf = pickle.load(fh)
         else:
+            if args.cache_only:
+                raise FileNotFoundError(f"Cached model missing under --cache-only: {args.model_cache}")
             log_artifact_path("C03 k-mer train reference", args.train_reference)
             clf = _build_classifier(args.method, k=args.k, alpha=args.alpha, seed=args.seed)
             classes = np.arange(args.num_classes, dtype=np.int64)
@@ -164,6 +199,7 @@ def main() -> int:
                 args.model_cache.parent.mkdir(parents=True, exist_ok=True)
                 with args.model_cache.open("wb") as fh:
                     pickle.dump(clf, fh)
+                model_cache_sha = sha256_file(args.model_cache)
 
         query_seqs = queries["sequence"].astype(str).tolist()
         print(f"[k-mer] Predicting {len(query_seqs):,} queries for {args.method} ({tag})...", flush=True)
@@ -201,6 +237,8 @@ def main() -> int:
                 "alpha": args.alpha,
                 "seed": args.seed,
                 "batch_size": args.batch_size,
+                "cache_only": bool(args.cache_only),
+                "model_cache_sha256": model_cache_sha,
             },
         )
     except Exception as exc:

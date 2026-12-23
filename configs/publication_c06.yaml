@@ -61,29 +61,25 @@ items:
     - top1_accuracy
     - top5_accuracy
     - macro_f1
+    - weighted_f1
+    - n_samples
+    - uncertainty
   output: table_1.csv
 - item_id: T2
-  artifact: results_reproduction/runs/m02-97c51b52e5344e58/short/01/table2_profiling.csv
-  manifest: results_reproduction/runs/m02-97c51b52e5344e58/short/01/manifest.json
-  sha256: 391b5ce014b3ae0ae9b9c832c0a8b6e989a7f21da38109994342ebe56a87a955
+  artifact: results_reproduction/runs/m02-prof-27d58e4c4dfb/short/01b/table2_profiling.csv
+  manifest: results_reproduction/runs/m02-prof-27d58e4c4dfb/short/01b/manifest.json
+  sha256: df7f7645a0787bf2e4a8c4507a3f6b113bd27b5f9f334bd97183c4baa0893d19
   protocol: m02_benchmark_audit_v1
   transformation: table_2_profiling
   expected:
     scientific_identity:
-      dataset_sha256: 1af4029d913ae22d1d24e63dad8207a4f2a9893209959f1580e8c56646cb3eb8
-      population_id: unknown
-      split_id: unknown
+      dataset_sha256: n/a - synthetic profiling batch
+      population_id: registered_7_models
+      split_id: profiling_synthetic_batch
       seed: 42
       taxonomy_version: hybrid_ictv_ncbi
       class_order_sha256: n/a - m02 multi-rank species+genus
-      checkpoint_sha256s:
-        resnet_clean_species: 8512a2b69db358414418d1c221d2cb8233cb9523103973ce87cbe6bf52fae27a
-        resnet_noise_species: 5f716c6272d1babc5652c2b1fe880ecad5fccd9b5b8d07fa5e8b761347d043c8
-        convnext_zero_species: 6a50a4edc18006c2691e371692488b61a3034747ba7ebfe199526c5ae57b5b03
-        convnext_transfer_species: a2e20bd0da3f87fd4e05aff0dd12ecf2fe8b0e0e049b88315c38895f9f4f224c
-        convnext_noise_species: 6d31351a29d8285ced8ae5c2f97e9b1f639a2355a5e208910e1237187f7a0302
-        resnet_genus: 7e482ad0a1275d41f508a831d46faf911732c931579942008f7f4df9bab6327c
-        convnext_genus: 844f523bbafa3fd72b92db3eb7df8ff992db07e9273960a36790ffcb53c9a200
+      checkpoint_sha256s: n/a - architectural profiling without weight loading
       model_variants:
       - convnext_genus
       - convnext_noise_species
@@ -94,18 +90,19 @@ items:
       - resnet_noise_species
       noise_conditions:
       - 0.0
-      - 0.02
-      - 0.05
-      - 0.1
-      - 0.15
       metric_definition: m02_benchmark_audit_v1
     columns:
     - model_name
     - backbone_params
     - head_params
     - total_params
+    - peak_vram_mb
     - avg_latency_ms
+    - std_latency_ms
     - throughput_seq_sec
+    - device_name
+    - precision
+    - pytorch_version
   output: table_2.csv
 - item_id: T3
   artifact: ''

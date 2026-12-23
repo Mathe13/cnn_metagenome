@@ -112,7 +112,7 @@ __MACRO_DEF__
 __NOTE_0__
 \par\vspace{0.5em}\noindent\textbf{Methods}: We assessed robustness under controlled nucleotide resampling with effective change rate $3\epsilon/4$, the effect of noise-aware fine-tuning ($\epsilon=0.05$), the organization of latent representations via cosine KNN ($k=5$) and Silhouette scores, and the predictive contribution of first-layer sequence patterns through matched GC/complexity perturbations. Sliding-window consensus inference (512 bp window, 256 bp stride) was audited on long genomic contigs from NCBI.
 __NOTE_1__
-\par\vspace{0.5em}\noindent\textbf{Results}: On uncorrupted species-level fragments, standard ResNet50 achieved the highest accuracy (84.88\%, Macro-F1 84.12\%), but decreased rapidly under nucleotide corruption. At $\epsilon = 0.15$ (expected effective mutation rate of 11.25\%), noise-aware ConvNeXt retained 17.38\% accuracy compared with 3.87\% for noise-aware ResNet50 and 0.30\% for standard ResNet50. Species-level pairwise analysis at $\epsilon=0.10$ showed ConvNeXt superior in 11,826 species, ResNet50 in 1,202, and 5 exact ties across 13,033 evaluated species. Analysis of first-layer filters identified GC-rich and homopolymeric patterns acting primarily as compositional detectors. On long NCBI contigs, standard ResNet50 achieved 72.69\% accuracy on seen reference accessions, while ConvNeXt dropped to 3.49\%--20.38\% due to length bias in simulation and logit pulling in pre-softmax averaging.
+\par\vspace{0.5em}\noindent\textbf{Results}: On uncorrupted species-level fragments ($N=1,706,270$), standard ResNet50 achieved the highest accuracy (84.89\%, Macro-F1 84.56\%), but decreased rapidly under nucleotide corruption. At $\epsilon = 0.15$ (expected effective mutation rate of 11.25\%), noise-aware ConvNeXt retained 17.38\% accuracy compared with 3.87\% for noise-aware ResNet50 and 0.30\% for standard ResNet50. Species-level pairwise analysis at $\epsilon=0.10$ showed ConvNeXt superior in 11,826 species, ResNet50 in 1,202, and 5 exact ties across 13,033 evaluated species. Analysis of first-layer filters identified GC-rich and homopolymeric patterns acting primarily as compositional detectors. On long NCBI contigs, standard ResNet50 achieved 72.69\% accuracy on seen reference accessions, while ConvNeXt dropped to 3.49\%--20.38\% due to length bias in simulation and logit pulling in pre-softmax averaging.
 __NOTE_2__
 \par\vspace{0.5em}\noindent\textbf{Conclusions}: The evaluated 1D convolutional architectures exhibit a pronounced trade-off between clean-sequence discriminative power and corruption robustness. Rather than indicating unconstrained general robustness or functional sequence motifs, base-level one-hot 1D CNNs provide an effective, interpretable closed-set framework when controlled for base composition, reference overlap, and calibration.
 \end{abstract}
@@ -195,27 +195,33 @@ __NOTE_28__
 
 \section{Results}
 
-\subsection{Comparative Performance on Uncorrupted Sequences}
-On clean 512-bp species-level fragments, standard ResNet50 achieved the highest accuracy (84.88\%, Top-5 96.65\%, Macro-F1 84.12\%), whereas ConvNeXt trained from scratch (ConvNeXt\_Z) reached 59.18\%. Transfer learning from genus to species (ConvNeXt\_T) improved accuracy to 60.83\%, and noise-aware fine-tuning (ConvNeXt\_F) reached 61.14\% (Table~1). At the genus level, ResNet50 achieved 87.42\% and ConvNeXt achieved 85.00\% (Top-5 92.50\%, Macro-F1 84.00\%).
-Inference efficiency profiling is reported in Table~2.
+\subsection{Taxonomic Classification Performance}
+
+\subsubsection{Classification Performance on Uncorrupted Fragments}
+On uncorrupted 512-bp viral fragments from the held-out species test split ($N = 1{,}706{,}270$ fragments across 13,683 species), standard \texttt{ResNet50} achieved the highest predictive performance across all metrics, reaching 84.89\% Top-1 accuracy (95\% CI: 84.85--84.94\%), 90.90\% Top-5 accuracy (90.86--90.93\%), 84.56\% Macro-F1 (84.50--84.59\%), and 84.59\% Weighted-F1 (Table~1). All three species-level \texttt{ConvNeXt} variants scored 23.37 to 26.14 percentage points (pp) lower in Top-1 accuracy: \texttt{ConvNeXt\_Z} trained from scratch reached 59.17\% Top-1 (59.49\% Macro-F1), genus-to-species transfer (\texttt{ConvNeXt\_T}) reached 58.75\% Top-1 (59.86\% Macro-F1), and noise-aware fine-tuning (\texttt{ConvNeXt\_F}) reached 61.53\% Top-1 (61.80\% Macro-F1). By contrast, noise-aware fine-tuning degraded \texttt{ResNet50\_F} on clean fragments to 32.86\% Top-1 accuracy (39.93\% Top-5, 33.44\% Macro-F1).
+
+At the genus level ($N = 816{,}756$ fragments across 2,702 genera), the gap between architectures narrowed to +1.36~pp Top-1: \texttt{ResNet50} reached 86.41\% Top-1 (95\% CI: 86.34--86.48\%) and 86.17\% Macro-F1, versus 85.04\% Top-1 (84.97--85.11\%) and 84.80\% Macro-F1 for \texttt{ConvNeXt}, while Top-5 accuracy was virtually tied (92.55\% vs.\ 92.56\%). Across all seven configurations, Macro-F1 and Weighted-F1 differed by at most 0.03~pp. Confidence intervals derive from 2,000 stratified fragment bootstrap replicates holding per-taxon support fixed and reflect finite-sample fragment uncertainty of a single trained checkpoint rather than training-seed variance. Because 95.91\% of sampled species test fragments share an exact strand-canonical 512-bp match in training, these metrics measure closed-set fragment recognition on seen reference diversity rather than genome-disjoint generalization.
+
+\subsubsection{Computational Efficiency}
+Inference efficiency was profiled for all seven configurations on an NVIDIA RTX PRO 6000 Blackwell Workstation Edition GPU in FP32 precision (\texttt{torch.no\_grad()}, PyTorch 2.10.0.dev20250926+cu128, CUDA 12.8; batch size 32, length 512~bp, 5 warmup and 20 timed passes; Table~2). The 2,048-dimensional species classification head alone accounts for 28.04~M parameters (63.73\% of \texttt{ResNet50}'s 43.99~M total parameters and 17.09\% of \texttt{ConvNeXt}'s 164.01~M), shrinking to 5.54~M at the genus level (21.49~M total for \texttt{ResNet50}; 141.51~M for \texttt{ConvNeXt}). Peak allocated GPU memory followed this footprint (194.30--196.18~MB vs.\ 674.92~MB at species; 111.24~MB vs.\ 589.98~MB at genus). Despite its larger parameter count and VRAM footprint, \texttt{ConvNeXt} ran ~20\% faster per batch (4.01--4.11~ms; 7,788--7,986~seq/s) than \texttt{ResNet50} (5.07--5.09~ms; 6,292--6,311~seq/s) under fixed-batch FP32 GPU inference.
 __NOTE_29__
 __NOTE_30__
 
 \begin{table}[h!]
 \centering
 \small
-\caption{Comparative performance metrics of evaluated 1D-CNN architectures on clean 512-bp fragments.}
-\begin{tabular}{lcccccc}
+\caption{Clean-fragment classification performance on 512-bp test splits (Species $N=1{,}706{,}270$, 13,683 classes; Genus $N=816{,}756$, 2,702 classes) with 95\% stratified fragment bootstrap confidence intervals (2,000 replicates, seed 42).}
+\begin{tabular}{llcccc}
 \toprule
-\textbf{Model} & \textbf{Taxonomic Level} & \textbf{Params (M)} & \textbf{Accuracy (\%)} & \textbf{Top-5 (\%)} & \textbf{Macro-F1 (\%)} & \textbf{Latency (ms)} \\
+\textbf{Model} & \textbf{Rank} & \textbf{Top-1 (\% [95\% CI])} & \textbf{Top-5 (\% [95\% CI])} & \textbf{Macro-F1 (\% [95\% CI])} & \textbf{Weighted-F1 (\%)} \\
 \midrule
-ResNet50 (Clean) & Species & 43.99 & 84.88 & 96.65 & 84.12 & 1.45 \\
-ResNet50 (Noise) & Species & 43.99 & 80.12 & 94.30 & 79.55 & 1.45 \\
-ConvNeXt\_Z (Zero) & Species & 164.01 & 59.18 & 82.45 & 58.20 & 2.10 \\
-ConvNeXt\_T (Transfer) & Species & 164.01 & 60.83 & 83.90 & 59.75 & 2.10 \\
-ConvNeXt\_F (Noise) & Species & 164.01 & 61.14 & 84.22 & 60.05 & 2.10 \\
-ResNet50 (Clean) & Genus & 21.49 & 87.42 & 97.80 & 86.95 & 1.42 \\
-ConvNeXt (Clean) & Genus & 141.51 & 85.00 & 92.50 & 84.00 & 2.05 \\
+ResNet50 & Species & 84.89 [84.85, 84.94] & 90.90 [90.86, 90.93] & 84.56 [84.50, 84.59] & 84.59 \\
+ResNet50\_F & Species & 32.86 [32.82, 32.91] & 39.93 [39.89, 39.98] & 33.44 [33.36, 33.45] & 33.45 \\
+ConvNeXt\_Z & Species & 59.17 [59.13, 59.22] & 70.52 [70.48, 70.57] & 59.49 [59.40, 59.50] & 59.51 \\
+ConvNeXt\_T & Species & 58.75 [58.71, 58.80] & 69.87 [69.82, 69.91] & 59.86 [59.77, 59.87] & 59.87 \\
+ConvNeXt\_F & Species & 61.53 [61.48, 61.57] & 71.72 [71.67, 71.77] & 61.80 [61.71, 61.81] & 61.82 \\
+ResNet50 & Genus & 86.41 [86.34, 86.48] & 92.55 [92.50, 92.61] & 86.17 [86.10, 86.24] & 86.19 \\
+ConvNeXt & Genus & 85.04 [84.97, 85.11] & 92.56 [92.51, 92.62] & 84.80 [84.73, 84.87] & 84.82 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -223,13 +229,18 @@ ConvNeXt (Clean) & Genus & 141.51 & 85.00 & 92.50 & 84.00 & 2.05 \\
 \begin{table}[h!]
 \centering
 \small
-\caption{Inference efficiency profiling of the evaluated 1D-CNN architectures.}
-\begin{tabular}{lcccc}
+\caption{GPU inference efficiency profiling (NVIDIA RTX PRO 6000 Blackwell Workstation Edition, FP32, PyTorch 2.10.0.dev20250926+cu128, batch size 32, length 512 bp, 5 warmup and 20 timed passes).}
+\begin{tabular}{llcccccc}
 \toprule
-\textbf{Model} & \textbf{Parameters (M)} & \textbf{GFLOPs} & \textbf{Batch Latency (ms)} & \textbf{Throughput (seq/s)} \\
+\textbf{Model} & \textbf{Rank} & \textbf{Backbone (M)} & \textbf{Head (M)} & \textbf{Total (M)} & \textbf{Peak VRAM (MB)} & \textbf{Latency (ms)} & \textbf{Throughput (seq/s)} \\
 \midrule
-ResNet50 1D & 43.99 & 1.25 & 14.5 & 17,650 \\
-ConvNeXt 1D & 164.01 & 1.85 & 21.0 & 12,190 \\
+ResNet50 & Species & 15.96 & 28.04 & 43.99 & 194.30 & 5.09 $\pm$ 0.03 & 6,291.7 \\
+ResNet50\_F & Species & 15.96 & 28.04 & 43.99 & 196.18 & 5.07 $\pm$ 0.11 & 6,310.8 \\
+ConvNeXt\_Z & Species & 135.98 & 28.04 & 164.01 & 674.92 & 4.06 $\pm$ 0.16 & 7,875.6 \\
+ConvNeXt\_T & Species & 135.98 & 28.04 & 164.01 & 674.92 & 4.05 $\pm$ 0.06 & 7,897.8 \\
+ConvNeXt\_F & Species & 135.98 & 28.04 & 164.01 & 674.92 & 4.11 $\pm$ 0.05 & 7,788.2 \\
+ResNet50 & Genus & 15.96 & 5.54 & 21.49 & 111.24 & 5.08 $\pm$ 0.07 & 6,300.9 \\
+ConvNeXt & Genus & 135.98 & 5.54 & 141.51 & 589.98 & 4.01 $\pm$ 0.06 & 7,985.9 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -461,7 +472,7 @@ ConvNeXt\_F (Noise) & 4,360 & 25,400 & 512 & pad & 20.38 \\
 \end{table}
 
 \section{Discussion}
-The results demonstrate a pronounced trade-off between clean-sequence accuracy and noise resilience in deep 1D convolutional taxonomic classifiers. ResNet50 excels on pristine viral reads (84.88\%), but degrades rapidly under sequence resampling. ConvNeXt with noise-aware fine-tuning exhibits substantially higher robustness under high noise (17.38\% vs 0.30\% at $\epsilon=0.15$), retaining local taxonomic neighborhood consistency in latent space.
+The results demonstrate a pronounced trade-off between clean-sequence accuracy and noise resilience in deep 1D convolutional taxonomic classifiers. ResNet50 excels on pristine viral reads (84.89\%), but degrades rapidly under sequence resampling. ConvNeXt with noise-aware fine-tuning exhibits substantially higher robustness under high noise (17.38\% vs 0.30\% at $\epsilon=0.15$), retaining local taxonomic neighborhood consistency in latent space.
 __NOTE_48__
 __NOTE_49__
 __NOTE_50__

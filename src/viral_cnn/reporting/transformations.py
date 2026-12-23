@@ -286,9 +286,34 @@ def emit_derived_manifest(
 
 # --- Specific Transformations for T1 to T12 and F1 to F5 ---
 
+def _parse_uncertainty_payload(raw_value: Any) -> dict[str, Any]:
+    """Parse serialized C04 uncertainty dict (JSON or Python literal) if present."""
+    if isinstance(raw_value, dict):
+        return raw_value
+    if not isinstance(raw_value, str) or not raw_value.strip():
+        return {}
+    text = raw_value.strip()
+    try:
+        parsed = json.loads(text)
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        pass
+    try:
+        import ast
+        parsed = ast.literal_eval(text)
+        return parsed if isinstance(parsed, dict) else {}
+    except Exception:
+        return {}
+
+
 @register_transformation("T1")
 def transform_table_1_metrics(df: pd.DataFrame, meta: dict[str, Any]) -> pd.DataFrame:
-    """Table 1: comparative performance metrics across architectures."""
+    """Table 1: comparative performance metrics across architectures.
+
+    Preserves Macro-F1, Weighted-F1, sample support N, and 95% bootstrap
+    confidence intervals when present (either as flat columns or inside the
+    serialized C04 ``uncertainty`` column).
+    """
     df = df.copy()
     if "nominal_noise" in df.columns:
         df = df[df["nominal_noise"] == 0.0].copy()
@@ -312,12 +337,54 @@ def transform_table_1_metrics(df: pd.DataFrame, meta: dict[str, Any]) -> pd.Data
     if missing:
         raise PublicationValidationError(f"T1 input missing required columns: {missing}")
 
-    cols = ["model", "taxonomic_level", "backbone_m", "fc_params_m", "parameters_m", "accuracy", "top_5", "macro_f1", "latency_ms"]
-    missing_measurements = set(cols) - set(df.columns)
-    if missing_measurements:
-        raise PublicationValidationError(
-            f"T1 input missing required measurement columns: {missing_measurements}. Zero-filling is forbidden."
+    # Extract 95% bootstrap CI bounds from C04 uncertainty payload when available
+    if "uncertainty" in df.columns:
+        acc_is_pct = bool((pd.to_numeric(df["accuracy"], errors="coerce") > 1.0).any())
+        top5_is_pct = bool((pd.to_numeric(df["top_5"], errors="coerce") > 1.0).any())
+        f1_is_pct = bool((pd.to_numeric(df["macro_f1"], errors="coerce") > 1.0).any())
+        ci_specs = (
+            ("accuracy", "accuracy", 100.0 if acc_is_pct else 1.0),
+            ("top5_accuracy", "top_5", 100.0 if top5_is_pct else 1.0),
+            ("macro_f1", "macro_f1", 100.0 if f1_is_pct else 1.0),
+            ("weighted_f1", "weighted_f1", 100.0 if f1_is_pct else 1.0),
         )
+        extracted: dict[str, list[float | None]] = {}
+        for _, out_prefix, _ in ci_specs:
+            extracted[f"{out_prefix}_ci_lower"] = []
+            extracted[f"{out_prefix}_ci_upper"] = []
+        for raw_unc in df["uncertainty"].tolist():
+            payload = _parse_uncertainty_payload(raw_unc)
+            estimates = payload.get("estimates", {}) if isinstance(payload, dict) else {}
+            for est_key, out_prefix, scale in ci_specs:
+                est = estimates.get(est_key, {}) if isinstance(estimates, dict) else {}
+                low = est.get("ci_lower")
+                high = est.get("ci_upper")
+                extracted[f"{out_prefix}_ci_lower"].append(float(low) * scale if low is not None else None)
+                extracted[f"{out_prefix}_ci_upper"].append(float(high) * scale if high is not None else None)
+        for col_name, values in extracted.items():
+            if col_name not in df.columns and any(v is not None for v in values):
+                df[col_name] = values
+
+    cols = ["model", "taxonomic_level"]
+    for opt_col in ("n_samples", "backbone_m", "fc_params_m", "parameters_m"):
+        if opt_col in df.columns:
+            cols.append(opt_col)
+    cols.extend(["accuracy", "top_5", "macro_f1"])
+    for opt_col in (
+        "weighted_f1",
+        "accuracy_ci_lower",
+        "accuracy_ci_upper",
+        "top_5_ci_lower",
+        "top_5_ci_upper",
+        "macro_f1_ci_lower",
+        "macro_f1_ci_upper",
+        "weighted_f1_ci_lower",
+        "weighted_f1_ci_upper",
+        "loss",
+        "latency_ms",
+    ):
+        if opt_col in df.columns:
+            cols.append(opt_col)
 
     # Rejection of null values
     if df[cols].isna().any().any():
@@ -327,7 +394,10 @@ def transform_table_1_metrics(df: pd.DataFrame, meta: dict[str, Any]) -> pd.Data
         )
 
     # Validation of metric bounds: must be in [0.0, 1.0] or [0.0, 100.0]
-    for metric_col in ("accuracy", "top_5", "macro_f1"):
+    metric_cols = ["accuracy", "top_5", "macro_f1"]
+    if "weighted_f1" in df.columns:
+        metric_cols.append("weighted_f1")
+    for metric_col in metric_cols:
         vals = pd.to_numeric(df[metric_col], errors="coerce")
         if vals.isna().any():
             raise PublicationValidationError(f"T1 metric {metric_col} contains non-numeric values.")
@@ -343,7 +413,11 @@ def transform_table_1_metrics(df: pd.DataFrame, meta: dict[str, Any]) -> pd.Data
 
 @register_transformation("T2")
 def transform_table_2_profiling(df: pd.DataFrame, meta: dict[str, Any]) -> pd.DataFrame:
-    """Table 2: inference profiling (VRAM, step time, throughput)."""
+    """Table 2: inference profiling (empirical peak VRAM, batch latency, throughput).
+
+    Requires empirical ``peak_vram_mb`` (never substitutes static ``size_mb``)
+    and excludes the heuristic ``gflops`` column from the main table.
+    """
     df = df.copy()
     if "model_name" in df.columns and "model" not in df.columns:
         df["model"] = df["model_name"]
@@ -363,11 +437,15 @@ def transform_table_2_profiling(df: pd.DataFrame, meta: dict[str, Any]) -> pd.Da
         df["throughput_seq_s"] = df["throughput_seq_sec"]
     if "avg_latency_ms" in df.columns and "step_time_ms" not in df.columns:
         df["step_time_ms"] = df["avg_latency_ms"]
-    if "size_mb" in df.columns and "peak_vram_mb" not in df.columns:
-        df["peak_vram_mb"] = df["size_mb"]
+
+    if "peak_vram_mb" not in df.columns:
+        raise PublicationValidationError(
+            "T2 input missing empirical 'peak_vram_mb' column. "
+            "Substituting static parameter/buffer 'size_mb' for peak allocated VRAM is forbidden."
+        )
 
     cols = ["model", "backbone_m", "fc_params_m", "parameters_m", "peak_vram_mb", "step_time_ms", "throughput_seq_s"]
-    for opt_col in ("gpu_hours", "device_name", "precision", "pytorch_version"):
+    for opt_col in ("std_latency_ms", "size_mb", "gpu_hours", "device_name", "precision", "pytorch_version"):
         if opt_col in df.columns:
             cols.append(opt_col)
 

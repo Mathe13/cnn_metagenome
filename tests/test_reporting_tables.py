@@ -50,13 +50,14 @@ class TestReportingTables(unittest.TestCase):
         self.assertIn("accuracy", df.columns)
         self.assertIn("top_5", df.columns)
         self.assertIn("macro_f1", df.columns)
+        self.assertIn("weighted_f1", df.columns)
         # Check presence of ConvNeXt_F
         models = df["model"].tolist()
         self.assertTrue(any("convnext_f" in m.lower() or "fine-tuning" in m.lower() for m in models))
         convnext_f_row = df[df["model"].str.contains("convnext_f|fine-tuning", case=False, regex=True)]
         self.assertFalse(convnext_f_row.empty)
-        # Accuracy is 61.14%
-        self.assertAlmostEqual(float(convnext_f_row["accuracy"].iloc[0]), 61.14, places=2)
+        # Audited M02 clean accuracy is 61.53%
+        self.assertAlmostEqual(float(convnext_f_row["accuracy"].iloc[0]), 61.53, places=2)
 
     def test_table_3_noise_degradation_denominator(self):
         """C3: Table 3 reports single-window accuracy across eps in {0, 0.02, 0.05, 0.10, 0.15} with N=1,706,270."""
