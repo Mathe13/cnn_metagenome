@@ -1,0 +1,4 @@
+audit_source,run_id,query_population,reference_population,matching_rule,n_total,n_matched,n_unmatched,match_rate_pct,n_species_matched,n_species_unmatched,status
+C03 canonical exact_overlap.csv,c03-20261107-03,"C03 stratified test sample (20/species, excluding 39 no-ACGT test rows)","CNN train split (13,649,826 exported fragments)","strand-canonical SHA-256 of uppercase sequence_padded (min(seq, rc(seq)))",273660.0,262544.0,11116.0,95.938,13683.0,7690.0,VERIFIED_EXECUTED
+Historical notebook (docs/dataset_manifest.md),historical_benchmark_cnns_kraken2_blast_overlap,Historical stratified test sample (20/species),Historical train split,"strand-canonical SHA-256 (min(seq, rc(seq)))",273660.0,262470.0,11190.0,95.911,13683.0,7691.0,DIVERGENT
+"Protocol summary prose (docs/baseline_benchmark_protocol.md, docs/latent_space_audit.md)",prose_summary,Approximate reference to test-train exact overlap,Train split,Unattributed rounded/legacy summary (~95.89%),,,,95.89,,,DIVERGENT
