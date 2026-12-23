@@ -1,0 +1,75 @@
+{
+  "run_id": "c08-motifs-pilot-v1",
+  "run_profile": "pilot",
+  "is_smoke_test": false,
+  "device": "cuda",
+  "precision": "fp32",
+  "n_fragments": 2048,
+  "n_species_represented": 2048,
+  "occurrence_scan_sec": 266.188,
+  "total_elapsed_sec": 594.329,
+  "peak_traced_ram_mb": 274.79,
+  "peak_allocated_vram_mb": 2892.96,
+  "models": [
+    {
+      "model_name": "resnet_clean_species",
+      "n_active_fragments": 1268,
+      "n_active_pairs": 2324,
+      "n_baseline_inferences": 1268,
+      "n_pattern_inferences": 11620,
+      "n_control_inferences": 86895,
+      "n_inferences": 99783,
+      "elapsed_sec": 41.777,
+      "throughput_inferences_per_sec": 2388.5,
+      "resumed": false
+    },
+    {
+      "model_name": "resnet_noise_species",
+      "n_active_fragments": 1297,
+      "n_active_pairs": 2385,
+      "n_baseline_inferences": 1297,
+      "n_pattern_inferences": 11925,
+      "n_control_inferences": 88525,
+      "n_inferences": 101747,
+      "elapsed_sec": 36.59,
+      "throughput_inferences_per_sec": 2780.7,
+      "resumed": false
+    },
+    {
+      "model_name": "convnext_zero_species",
+      "n_active_fragments": 1152,
+      "n_active_pairs": 1976,
+      "n_baseline_inferences": 1152,
+      "n_pattern_inferences": 9880,
+      "n_control_inferences": 72600,
+      "n_inferences": 83632,
+      "elapsed_sec": 33.342,
+      "throughput_inferences_per_sec": 2508.3,
+      "resumed": false
+    },
+    {
+      "model_name": "convnext_transfer_species",
+      "n_active_fragments": 1250,
+      "n_active_pairs": 2245,
+      "n_baseline_inferences": 1250,
+      "n_pattern_inferences": 11225,
+      "n_control_inferences": 84170,
+      "n_inferences": 96645,
+      "elapsed_sec": 37.958,
+      "throughput_inferences_per_sec": 2546.1,
+      "resumed": false
+    },
+    {
+      "model_name": "convnext_noise_species",
+      "n_active_fragments": 1289,
+      "n_active_pairs": 2391,
+      "n_baseline_inferences": 1289,
+      "n_pattern_inferences": 11955,
+      "n_control_inferences": 89670,
+      "n_inferences": 102914,
+      "elapsed_sec": 40.203,
+      "throughput_inferences_per_sec": 2559.9,
+      "resumed": false
+    }
+  ]
+}

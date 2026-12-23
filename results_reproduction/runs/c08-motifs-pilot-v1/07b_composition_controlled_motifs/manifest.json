@@ -1,0 +1,145 @@
+{
+  "protocol": "c08_composition_controlled_motifs_v1",
+  "run_id": "c08-motifs-pilot-v1",
+  "run_profile": "pilot",
+  "status": "complete",
+  "is_smoke_test": false,
+  "publication_eligible": true,
+  "timestamp_utc": "2026-12-20T20:13:23.337244+00:00",
+  "git_commit": "ad5597ae9ccc10ddb415ec7f06010ed7b901f66f",
+  "seed": 42,
+  "n_repeats": 5,
+  "batch_size": 512,
+  "device": "cuda",
+  "precision": "fp32",
+  "hardware": "x86_64",
+  "library_versions": {
+    "python": "3.12.9",
+    "torch": "2.10.0.dev20250926+cu128",
+    "numpy": "2.2.6",
+    "pandas": "2.3.2",
+    "cuda": "12.8",
+    "dask": "2025.7.0",
+    "cudf": "25.08.00",
+    "pyarrow": "19.0.1"
+  },
+  "dataset_ref": "/home/mlima/workspace/cnn_kraken/processed_kraken_species_splited_parquet",
+  "n_fragments": 2048,
+  "n_unique_model_motif_pairs": 304,
+  "control_strategies": [
+    "uniform_random",
+    "gc_exact",
+    "gc_relaxed",
+    "complexity_exact",
+    "complexity_relaxed",
+    "joint_gc_complexity_exact",
+    "joint_gc_complexity_relaxed",
+    "mononucleotide_exact"
+  ],
+  "checkpoints": {
+    "resnet_clean_species": {
+      "path": "/home/mlima/workspace/cnn_kraken_species/checkpoints/best_resnet_classifier__fast_phase4.pt",
+      "sha256": "8512a2b69db358414418d1c221d2cb8233cb9523103973ce87cbe6bf52fae27a",
+      "size_bytes": 176299879,
+      "quality": "observed"
+    },
+    "resnet_noise_species": {
+      "path": "/home/mlima/workspace/cnn_kraken/checkpoint_finetune_resnet/finetune_noise_14.pt",
+      "sha256": "5f716c6272d1babc5652c2b1fe880ecad5fccd9b5b8d07fa5e8b761347d043c8",
+      "size_bytes": 528372307,
+      "quality": "observed"
+    },
+    "convnext_zero_species": {
+      "path": "/home/mlima/workspace/cnn_kraken/checkpoint_species_conv_zero/best_convnext_phase3_restarts_v2.pt",
+      "sha256": "6a50a4edc18006c2691e371692488b61a3034747ba7ebfe199526c5ae57b5b03",
+      "size_bytes": 656118801,
+      "quality": "observed"
+    },
+    "convnext_transfer_species": {
+      "path": "/home/mlima/workspace/cnn_kraken/checkpoint_transfer_species_conv/best_convnext_classifier_fast_phase4_2_restarts.pt",
+      "sha256": "a2e20bd0da3f87fd4e05aff0dd12ecf2fe8b0e0e049b88315c38895f9f4f224c",
+      "size_bytes": 656121415,
+      "quality": "observed"
+    },
+    "convnext_noise_species": {
+      "path": "/home/mlima/workspace/cnn_kraken/checkpoint_transfer_species_conv/finetune_noise_7.pt",
+      "sha256": "6d31351a29d8285ced8ae5c2f97e9b1f639a2355a5e208910e1237187f7a0302",
+      "size_bytes": 1968369254,
+      "quality": "observed"
+    }
+  },
+  "artifacts": {
+    "motif_inventory.csv": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/motif_inventory.csv",
+      "sha256": "60adaa44efec89e5c613451bd7d1b061ce0cc3a1af3bda19fd229c2d2a71ce62",
+      "size_bytes": 37293,
+      "quality": "observed"
+    },
+    "sample_selection.parquet": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/sample_selection.parquet",
+      "sha256": "bfb5c32feea19747bab25c914fc913dcc6ea81d1eba350b3d6e235342a219dd6",
+      "size_bytes": 44511,
+      "quality": "observed"
+    },
+    "motif_occurrence_summary.parquet": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/motif_occurrence_summary.parquet",
+      "sha256": "6b8b4e8d22857aee98f5d003ff8471468930bc84342d4a6dfd82554b3e3ae22f",
+      "size_bytes": 109733,
+      "quality": "observed"
+    },
+    "control_eligibility.parquet": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/control_eligibility.parquet",
+      "sha256": "0c87eecd757f46b14c8a83ad640f4d6b9d123ed57ba40bbe992b931955c1b0a2",
+      "size_bytes": 366948,
+      "quality": "observed"
+    },
+    "control_matching_summary.csv": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/control_matching_summary.csv",
+      "sha256": "b1b1892d9513f92267c81b63684417a2c694e3d211886c2f9967a54536d14f53",
+      "size_bytes": 197690,
+      "quality": "observed"
+    },
+    "sequence_motif_effects.parquet": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/sequence_motif_effects.parquet",
+      "sha256": "10de896b0f35d43e48138e9c232c99e6fe6a0f1120dc516dd11dc926327ae12d",
+      "size_bytes": 4174281,
+      "quality": "observed"
+    },
+    "motif_perturbation_summary.csv": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/motif_perturbation_summary.csv",
+      "sha256": "40c7a899671f94c483232953949de8f03c0c32fe7ff1e32175164cb3f5be6ce5",
+      "size_bytes": 599937,
+      "quality": "observed"
+    },
+    "paired_control_comparison.csv": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/paired_control_comparison.csv",
+      "sha256": "1e2db23738627311a1ba84634f4208ba19f182c15f5ba671394f67b6c6b80a7f",
+      "size_bytes": 361499,
+      "quality": "observed"
+    },
+    "statistical_validation.csv": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/statistical_validation.csv",
+      "sha256": "e218ecce13594ffa5fdbd45ce54f01cf78c5596bbf5761a4208c31628901b2df",
+      "size_bytes": 1121570,
+      "quality": "observed"
+    },
+    "sampling_sensitivity.csv": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/sampling_sensitivity.csv",
+      "sha256": "99db3a668430ccbe2f8a8579dbe2d4664dca20712f6f73b27dda683030465b03",
+      "size_bytes": 19509,
+      "quality": "observed"
+    },
+    "computational_profile.json": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/computational_profile.json",
+      "sha256": "f0a07089206f83692ba009ae61c499d66d952343ede4dfef51b6e6d36a611a25",
+      "size_bytes": 2149,
+      "quality": "observed"
+    },
+    "execution_report.md": {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c08-motifs-pilot-v1/07b_composition_controlled_motifs/execution_report.md",
+      "sha256": "eedb0d6a61d27a5fbaa6377beca92f1ef1cba19fc3271db542d6de7818ba3e7b",
+      "size_bytes": 1713,
+      "quality": "observed"
+    }
+  }
+}
