@@ -30,13 +30,21 @@
     "--model-cache",
     "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/Kmer-MultinomialNB_k6.pkl"
   ],
-  "completion": "RUNNING",
+  "completion": "COMPLETE",
+  "execution_details": {
+    "alpha": 1.0,
+    "batch_size": 16384,
+    "k": 6,
+    "query_csv_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_02.csv",
+    "query_csv_sha256": "94f673d30e2fd205a860bc642177d9d5f5e1cdf4ad697abba652c3896299ffb7",
+    "seed": 42
+  },
   "is_smoke_test": false,
   "method": "Kmer-MultinomialNB",
   "noise_protocol": "resample_including_original_v1",
   "noise_rate": 0.02,
-  "output_path": null,
-  "output_sha256": null,
+  "output_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/predictions_Kmer-MultinomialNB_noise_02.csv",
+  "output_sha256": "61cbbcab1dc8b7621a2d3b20ed1d51c63d74337a474cbf7309f427b5c485f40c",
   "query_manifest": {
     "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_manifest_noise_02.json",
     "sha256": "2bf4fc35a577d0cba874ea623374fa5007bf9b7b230984da48448af51c7e4b54"
