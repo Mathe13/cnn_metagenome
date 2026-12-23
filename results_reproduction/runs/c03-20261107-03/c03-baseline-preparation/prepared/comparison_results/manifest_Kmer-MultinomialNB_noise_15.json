@@ -1,0 +1,58 @@
+{
+  "abstention_policy": "no valid k-mer => -1",
+  "baseline_protocol": "c03_paired_v1",
+  "class_order_sha256": "e9710b5ad9d74b6d2a8b6cd7177cf4a625cb92172edf4950f8fdf7dba55ffadc",
+  "command": [
+    "/home/mlima/workspace/envs/rapids-new/bin/python",
+    "/home/mlima/workspace/cnn_metagenome/scripts/run_c03_kmer_baseline.py",
+    "--method",
+    "Kmer-MultinomialNB",
+    "--train-reference",
+    "/home/mlima/workspace/cnn_kraken/processed_kraken_species_splited_parquet/train",
+    "--queries",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_15.csv",
+    "--query-manifest",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_manifest_noise_15.json",
+    "--reference-manifest",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/reference_manifest.json",
+    "--output-dir",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results",
+    "--k",
+    "6",
+    "--alpha",
+    "1.0",
+    "--batch-size",
+    "16384",
+    "--seed",
+    "42",
+    "--num-classes",
+    "13683",
+    "--model-cache",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/Kmer-MultinomialNB_k6.pkl"
+  ],
+  "completion": "COMPLETE",
+  "execution_details": {
+    "alpha": 1.0,
+    "batch_size": 16384,
+    "k": 6,
+    "query_csv_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/queries_noise_15.csv",
+    "query_csv_sha256": "99ec91f02d3a784d3c1210a8c9035e3d7011780576372dff2683fae19dcf3196",
+    "seed": 42
+  },
+  "is_smoke_test": false,
+  "method": "Kmer-MultinomialNB",
+  "noise_protocol": "resample_including_original_v1",
+  "noise_rate": 0.15,
+  "output_path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/comparison_results/predictions_Kmer-MultinomialNB_noise_15.csv",
+  "output_sha256": "8df2775f75fcbb48f0e0af93467f1fc691b8abc0ad2f39c5cecfb98e363510c7",
+  "query_manifest": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/query_manifest_noise_15.json",
+    "sha256": "7905b29282edcf0795a1f7f52dbf0afca197501a031755606251e9ef5e858c66"
+  },
+  "reference": {
+    "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c03-20261107-03/c03-baseline-preparation/prepared/references/reference_manifest.json",
+    "sha256": "c2bf7378722ee10c0dcf7c208498e0ad7b5e0f095f2f88d3d576234fede2beed",
+    "source_reference_sha256": "6a09ea59ef776bed1d274a2ce4e58c82430b5c50ef5de38dd4455f922fbe6586"
+  },
+  "tool_version": "scikit-learn 1.7.2; k=6; alpha=1.0"
+}
