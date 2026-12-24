@@ -1,0 +1,2 @@
+model_name,article_name,status,motif_score,n_motifs_in_jaccard,n_valid_edges,n_valid_permutations,r_canonical,r_reversed,delta_r_orientation,icc_symmetric,r_bidirectional,p_permutation_null,significant_alpha_05,protocol,source_run_id,source_artifact,evidence_status
+resnet50_species,ResNet50,VALID,mean_exploratory_triplet_rscu_in_7mer,15,37,1000,0.13481,0.13481,0.0,0.133853,0.120375,0.46953,False,nb08_node_permutation_null_v1,nb08_remote_saved_outputs,notebooks/reproduction/short/08_triplet_composition_and_cooccurrence.ipynb#Cell7,VERIFIED_EXECUTED
