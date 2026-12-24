@@ -1,0 +1,11 @@
+pair,status,n_motifs_first,n_motifs_second,n_common_motifs,motif_set_jaccard,n_unique_pairs,n_positive_pairs_first,n_positive_pairs_second,off_diagonal_identical,max_abs_difference
+resnet50_species vs resnet_noise_species,DESCRIPTIVE_SHARED_INPUT_CHECK,15,15,3,0.1111111111111111,3,0.0,0.0,True,0.0
+resnet50_species vs convnext_zero_species,INSUFFICIENT_SHARED_MOTIFS,15,15,1,0.034482758620689655,0,,,,
+resnet50_species vs convnext_transfer_species,INSUFFICIENT_SHARED_MOTIFS,15,15,1,0.034482758620689655,0,,,,
+resnet50_species vs convnext_noise_species,INSUFFICIENT_SHARED_MOTIFS,15,15,0,0.0,0,,,,
+resnet_noise_species vs convnext_zero_species,DESCRIPTIVE_SHARED_INPUT_CHECK,15,15,2,0.07142857142857142,1,1.0,1.0,True,0.0
+resnet_noise_species vs convnext_transfer_species,DESCRIPTIVE_SHARED_INPUT_CHECK,15,15,2,0.07142857142857142,1,1.0,1.0,True,0.0
+resnet_noise_species vs convnext_noise_species,INSUFFICIENT_SHARED_MOTIFS,15,15,0,0.0,0,,,,
+convnext_zero_species vs convnext_transfer_species,DESCRIPTIVE_SHARED_INPUT_CHECK,15,15,2,0.07142857142857142,1,1.0,1.0,True,0.0
+convnext_zero_species vs convnext_noise_species,INSUFFICIENT_SHARED_MOTIFS,15,15,0,0.0,0,,,,
+convnext_transfer_species vs convnext_noise_species,DESCRIPTIVE_SHARED_INPUT_CHECK,15,15,9,0.42857142857142855,36,13.0,13.0,True,0.0

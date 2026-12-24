@@ -1,0 +1,100 @@
+{
+  "notebook_id": "long/03",
+  "timestamp_utc": "2026-11-09T22:06:19.506240+00:00",
+  "git_commit": "d40fdf605d808db35e88263fff4e8c80342b1ab2",
+  "seed": 42,
+  "data_root": "/home/mlima/workspace",
+  "is_smoke_test": false,
+  "device": "cuda",
+  "library_versions": {
+    "python": "3.12.9",
+    "torch": "2.10.0.dev20250926+cu128",
+    "numpy": "2.2.6",
+    "pandas": "2.3.2",
+    "cuda": "12.8",
+    "dask": "2025.7.0",
+    "cudf": "25.08.00",
+    "pyarrow": "19.0.1"
+  },
+  "checkpoints": {},
+  "input_files": [
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261108T225048-a30c72e5/long/01/manifest_01_ncbi_prep.json",
+    "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/02/manifest_02_voter_inference.json"
+  ],
+  "metrics_summary": {
+    "table_rows": 20,
+    "diagnostic_status": "INCONCLUSIVE"
+  },
+  "schema_version": 1,
+  "run_id": "c02-20261109T012615-2e5a72b2",
+  "configuration": {
+    "protocol": "c02_audit_v1",
+    "variants": [
+      "resnet_clean_species",
+      "resnet_noise_species",
+      "convnext_zero_species",
+      "convnext_transfer_species",
+      "convnext_noise_species"
+    ],
+    "command": "jupyter notebook long/03"
+  },
+  "evidence": {
+    "status": "observed",
+    "inputs": [
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261108T225048-a30c72e5/long/01/manifest_01_ncbi_prep.json",
+        "sha256": "bec2adbd11bd56631605ae400246df6c9101f613e650191854d095091a0a4e25",
+        "size_bytes": 33764576,
+        "quality": "observed"
+      },
+      {
+        "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/02/manifest_02_voter_inference.json",
+        "sha256": "c4dc19e8697a8bf6b2119886aede86c7b71e3e9bf6dd3e7d6ffa8e945e872ee4",
+        "size_bytes": 4991,
+        "quality": "observed"
+      }
+    ],
+    "quality": "observed"
+  },
+  "outputs": [
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/table_12_long_voter_comparison.csv",
+      "sha256": "605207c58676c5590105705e552cd5029bd4d4705c7df66c78db899863723b6e",
+      "size_bytes": 2393,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/stratified_long_errors.csv",
+      "sha256": "a260d1e667e024f16398616129d6971b2f7d2d7de9fd258c0a6d04fd023b1ada",
+      "size_bytes": 7959153,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/long_sequence_diagnostics.json",
+      "sha256": "a1dd34336c94ec12c5f947105975f4ced28e2ef9183be6db80ceb89ed9d82938",
+      "size_bytes": 1678736,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/manifest_03_voter_compare.json",
+      "sha256": "2445a32e066f18d3a9a92a1a52a05de6e5ca8161aa77efc59f9b21c645856020",
+      "size_bytes": 1844922,
+      "quality": "observed"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261108T225048-a30c72e5/long/01/manifest_01_ncbi_prep.json",
+      "sha256": "bec2adbd11bd56631605ae400246df6c9101f613e650191854d095091a0a4e25",
+      "size_bytes": 33764576,
+      "quality": "observed"
+    },
+    {
+      "path": "/home/mlima/workspace/cnn_metagenome/results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/02/manifest_02_voter_inference.json",
+      "sha256": "c4dc19e8697a8bf6b2119886aede86c7b71e3e9bf6dd3e7d6ffa8e945e872ee4",
+      "size_bytes": 4991,
+      "quality": "observed"
+    }
+  ],
+  "git_dirty": true
+}

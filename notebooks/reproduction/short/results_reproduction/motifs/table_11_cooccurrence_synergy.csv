@@ -1,0 +1,2 @@
+status,motif_score,n_valid_edges,n_valid_permutations,r_canonical,r_reversed,delta_r_orientation,icc_symmetric,r_bidirectional,p_permutation_null
+VALID,mean_exploratory_triplet_rscu_in_7mer,37,1000,0.13481015533748697,0.13481015533748697,0.0,0.13385303128632065,0.12037512135687903,0.4695304695304695

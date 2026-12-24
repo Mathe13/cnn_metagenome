@@ -1,0 +1,27 @@
+{
+  "notebook": "08_triplet_composition_and_cooccurrence.ipynb",
+  "metric_label": "ExploratoryTripletComposition",
+  "verified_biological_frame": false,
+  "sample_size_triplets": 1000,
+  "cooccurrence_audit": {
+    "status": "VALID",
+    "n_valid_edges": 37,
+    "n_valid_permutations": 1000,
+    "r_canonical": 0.13481015533748697,
+    "r_reversed": 0.13481015533748697,
+    "delta_r_orientation": 0.0,
+    "icc_symmetric": 0.13385303128632065,
+    "r_bidirectional": 0.12037512135687903,
+    "p_perm": 0.4695304695304695
+  },
+  "inter_variant_method": "descriptive_motif_set_overlap_and_shared_input_jaccard_check",
+  "inter_variant_inference": false,
+  "artifacts": {
+    "table_09": "results_reproduction/motifs/table_09_exploratory_rscu.csv",
+    "figure_04": "results_reproduction/motifs/figure_04_rscu_profile.png",
+    "table_10": "results_reproduction/motifs/table_10_translation_boundary_signals.csv",
+    "table_11": "results_reproduction/motifs/table_11_cooccurrence_synergy.csv",
+    "figure_05": "results_reproduction/motifs/figure_05_cooccurrence_synergy.png",
+    "inter_variant_diagnostics": "results_reproduction/motifs/table_11b_jaccard_variant_diagnostics.csv"
+  }
+}

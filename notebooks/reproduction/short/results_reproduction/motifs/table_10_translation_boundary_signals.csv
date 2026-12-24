@@ -1,0 +1,5 @@
+signal,codon,observed_count,expected_count,fold_enrichment,null_probability
+start_atg,ATG,1.0,3.45,0.29,0.0177
+stop_taa,TAA,1.0,4.66,0.21,0.0239
+stop_tag,TAG,3.0,3.45,0.87,0.0177
+stop_tga,TGA,1.0,3.45,0.29,0.0177
