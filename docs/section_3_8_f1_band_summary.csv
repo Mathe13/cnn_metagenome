@@ -1,0 +1,31 @@
+model_id,article_name,nominal_corruption_rate,f1_category,n_species,mean_window_top1_confidence_pct,total_species,source_artifact,aggregation_strategy,confidence_definition,evidence_status
+resnet_clean_species,ResNet50,0.0,1. Excellent (>=0.95),7600,96.36,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.0,2. Very Good (0.90-0.95),774,85.34,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.0,3. Good (0.80-0.90),1037,85.11,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.0,4. Borderline/Fair (0.50-0.80),1762,82.95,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.0,5. Poor/Critical (<0.50),1860,80.7,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.0,1. Excellent (>=0.95),4553,76.81,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.0,2. Very Good (0.90-0.95),268,53.27,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.0,3. Good (0.80-0.90),447,51.03,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.0,4. Borderline/Fair (0.50-0.80),780,45.93,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.0,5. Poor/Critical (<0.50),6985,30.91,13033,long/cnn-long-voter-compare.ipynb#Cell14,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.05,1. Excellent (>=0.95),46,92.33,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.05,2. Very Good (0.90-0.95),69,90.06,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.05,3. Good (0.80-0.90),247,84.92,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.05,4. Borderline/Fair (0.50-0.80),1133,83.28,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.05,5. Poor/Critical (<0.50),11538,80.33,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.05,1. Excellent (>=0.95),1442,47.72,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.05,2. Very Good (0.90-0.95),394,42.46,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.05,3. Good (0.80-0.90),491,40.06,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.05,4. Borderline/Fair (0.50-0.80),974,35.81,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.05,5. Poor/Critical (<0.50),9732,32.94,13033,long/cnn-long-voter-compare.ipynb#Cell22,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.1,1. Excellent (>=0.95),0,,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.1,2. Very Good (0.90-0.95),0,,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.1,3. Good (0.80-0.90),0,,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.1,4. Borderline/Fair (0.50-0.80),1,89.22,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+resnet_clean_species,ResNet50,0.1,5. Poor/Critical (<0.50),13032,79.46,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.1,1. Excellent (>=0.95),26,22.43,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.1,2. Very Good (0.90-0.95),39,21.2,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.1,3. Good (0.80-0.90),58,22.22,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.1,4. Borderline/Fair (0.50-0.80),311,24.54,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL
+convnext_noise_species,ConvNeXt_F,0.1,5. Poor/Critical (<0.50),12599,33.33,13033,long/cnn-long-voter-compare.ipynb#Cell25,mean_logits,unweighted_species_mean_of_per_window_max_softmax_prob,HISTORICAL

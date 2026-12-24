@@ -1,0 +1,4 @@
+nominal_corruption_rate,resnet50_superior,convnext_f_superior,non_zero_tie,both_failed_zero,total_species,comparison_criterion,source_artifact,evidence_status
+0.0,6966,551,4744,772,13033,hit_count_mean_logits,long/cnn-long-voter-compare.ipynb#Cell17,HISTORICAL
+0.05,4807,4068,186,3972,13033,hit_count_mean_logits,long/cnn-long-voter-compare.ipynb#Cell23,HISTORICAL
+0.1,1202,1368,5,10458,13033,hit_count_mean_logits,long/cnn-long-voter-compare.ipynb#Cell26,HISTORICAL

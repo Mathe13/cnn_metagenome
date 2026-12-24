@@ -1,0 +1,13 @@
+species_name,n_sequences,nominal_corruption_rate,hits_resnet50,hits_convnext_f,f1_convnext_f,source_artifact,evidence_status,recall_resnet50,recall_convnext_f,sample_unit
+Biavirus raunefjordenense,131,0.0,101,123,0.042916957431960924,long/cnn-long-voter-compare.ipynb#Cell17,HISTORICAL,0.7709923664122137,0.9389312977099237,variable_length_subsequence
+Biavirus raunefjordenense,131,0.05,64,120,0.05695301376364499,long/cnn-long-voter-compare.ipynb#Cell23,HISTORICAL,0.48854961832061067,0.916030534351145,variable_length_subsequence
+Biavirus raunefjordenense,131,0.1,16,115,0.09262988320579943,long/cnn-long-voter-compare.ipynb#Cell26,HISTORICAL,0.12213740458015267,0.8778625954198473,variable_length_subsequence
+Theiavirus salishense,96,0.0,68,96,0.05675436003547148,long/cnn-long-voter-compare.ipynb#Cell17,HISTORICAL,0.7083333333333334,1.0,variable_length_subsequence
+Theiavirus salishense,96,0.05,43,96,0.12151898734177215,long/cnn-long-voter-compare.ipynb#Cell23,HISTORICAL,0.4479166666666667,1.0,variable_length_subsequence
+Theiavirus salishense,96,0.1,17,87,0.2443820224719101,long/cnn-long-voter-compare.ipynb#Cell26,HISTORICAL,0.17708333333333334,0.90625,variable_length_subsequence
+Cotonvirus japonicum,103,0.0,39,63,0.23507462686567165,long/cnn-long-voter-compare.ipynb#Cell17,HISTORICAL,0.3786407766990291,0.6116504854368932,variable_length_subsequence
+Cotonvirus japonicum,103,0.05,17,68,0.37057220708446864,long/cnn-long-voter-compare.ipynb#Cell23,HISTORICAL,0.1650485436893204,0.6601941747572816,variable_length_subsequence
+Cotonvirus japonicum,103,0.1,8,66,0.5057471264367817,long/cnn-long-voter-compare.ipynb#Cell26,HISTORICAL,0.07766990291262135,0.6407766990291263,variable_length_subsequence
+Pandoravirus dulcis,112,0.0,63,100,0.02530044275774826,long/cnn-long-voter-compare.ipynb#Cell17,HISTORICAL,0.5625,0.8928571428571429,variable_length_subsequence
+Pandoravirus dulcis,112,0.05,40,94,0.031172276571049578,long/cnn-long-voter-compare.ipynb#Cell23,HISTORICAL,0.35714285714285715,0.8392857142857143,variable_length_subsequence
+Pandoravirus dulcis,112,0.1,28,81,0.03778866340097971,long/cnn-long-voter-compare.ipynb#Cell26,HISTORICAL,0.25,0.7232142857142857,variable_length_subsequence

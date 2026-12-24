@@ -1,0 +1,18 @@
+model_id,article_name,evaluation_rank,true_taxon,predicted_sink_taxon,error_count,nominal_corruption_rate,source_artifact,evidence_status
+convnext_noise_species,ConvNeXt_F,species,Epseptimavirus EPS7,Bracoviriform facetosae,170,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,Jiaodavirus jd18,Bracoviriform facetosae,162,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,Alphabaculovirus bomori,Bracoviriform facetosae,159,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,Varicellovirus bubalinealpha1,Pandoravirus dulcis,159,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,Alphabaculovirus altermaconfiguratae,Bracoviriform facetosae,159,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,Tequatrovirus ecnp1,Bracoviriform facetosae,157,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,Epseptimavirus S116,Bracoviriform facetosae,154,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,Epseptimavirus fuchur,Bracoviriform facetosae,154,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,genus_via_species_map,Tequatrovirus,Bracoviriform,8684,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,genus_via_species_map,unclassified Caudoviricetes,Bracoviriform,4525,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,genus_via_species_map,Skunavirus,Bracoviriform,4142,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,genus_via_species_map,Alphabaculovirus,Bracoviriform,4127,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_noise_species,ConvNeXt_F,genus_via_species_map,Epseptimavirus,Bracoviriform,3828,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+resnet_clean_species,ResNet50,genus_via_species_map,Tequatrovirus,Bracoviriform,2925,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+resnet_clean_species,ResNet50,genus_via_species_map,Kuttervirus,Chlorovirus,1093,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+resnet_noise_species,ResNet50_F,genus_via_species_map,Tequatrovirus,Bracoviriform,5666,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+resnet_noise_species,ResNet50_F,genus_via_species_map,Kuttervirus,Chlorovirus,3401,0.0,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
