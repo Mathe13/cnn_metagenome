@@ -1,11 +1,11 @@
 model_id,article_name,evaluation_rank,majority_vote_accuracy,mean_logits_accuracy,diff_pp_mean_minus_majority,n_sequences,source_run_id,source_artifact,evidence_status
-resnet_clean_species,ResNet50,species,0.666668,0.726875071830824,6.020707183082397,435050,historical_long_voter,"long/cnn-long-voter.ipynb#Cell32,34",HISTORICAL
-resnet_noise_species,ResNet50_F,species,0.220961,0.21543960464314446,-0.552139535685553,435050,historical_long_voter,"long/cnn-long-voter.ipynb#Cell32,34",HISTORICAL
-convnext_zero_species,ConvNeXt_Z,species,0.120106,0.11995172968624296,-0.015427031375704614,435050,historical_long_voter,"long/cnn-long-voter.ipynb#Cell32,34",HISTORICAL
-convnext_transfer_species,ConvNeXt_T,species,0.034899,0.03714975290196529,0.2250752901965289,435050,historical_long_voter,"long/cnn-long-voter.ipynb#Cell32,34",HISTORICAL
-convnext_noise_species,ConvNeXt_F,species,0.20379726468222042,0.1999080565452247,-0.38892081369957254,435050,historical_long_voter,"long/cnn-long-voter.ipynb#Cell21,32",HISTORICAL
+convnext_noise_species,ConvNeXt_F,species,0.2037995632685898,0.1999172508907022,-0.3882312377887609,435050,c02-20261109T012615-2e5a72b2,results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/table_12_long_voter_comparison.csv,VERIFIED_EXECUTED
+convnext_transfer_species,ConvNeXt_T,species,0.0348994368463395,0.0371497529019652,0.22503160556257007,435050,c02-20261109T012615-2e5a72b2,results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/table_12_long_voter_comparison.csv,VERIFIED_EXECUTED
+convnext_zero_species,ConvNeXt_Z,species,0.1201057349729916,0.1199517296862429,-0.015400528674869296,435050,c02-20261109T012615-2e5a72b2,results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/table_12_long_voter_comparison.csv,VERIFIED_EXECUTED
+resnet_clean_species,ResNet50,species,0.6666429146075163,0.7268543845534996,6.021146994598325,435050,c02-20261109T012615-2e5a72b2,results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/table_12_long_voter_comparison.csv,VERIFIED_EXECUTED
+resnet_noise_species,ResNet50_F,species,0.2209378232387082,0.2154396046431444,-0.5498218595563792,435050,c02-20261109T012615-2e5a72b2,results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/table_12_long_voter_comparison.csv,VERIFIED_EXECUTED
 resnet_clean_species,ResNet50,genus_via_species_map,0.751597,0.8129,6.1303,435050,historical_long_voter,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
 resnet_noise_species,ResNet50_F,genus_via_species_map,0.2365,0.2294,-0.7099999999999995,435050,historical_long_voter,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
-convnext_zero_species,ConvNeXt_Z,genus_via_species_map,0.123457,0.1232,-0.025699999999999334,435050,historical_long_voter,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
+convnext_zero_species,ConvNeXt_Z,genus_via_species_map,0.123457,0.1232,-0.0256999999999993,435050,historical_long_voter,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
 convnext_transfer_species,ConvNeXt_T,genus_via_species_map,0.046765,0.049,0.2235000000000001,435050,historical_long_voter,long/cnn-long-voter.ipynb#Cell32,HISTORICAL
 convnext_noise_species,ConvNeXt_F,genus_via_species_map,0.220604,0.2155,-0.5103999999999997,435050,historical_long_voter,long/cnn-long-voter.ipynb#Cell32,HISTORICAL

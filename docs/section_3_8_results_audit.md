@@ -16,7 +16,9 @@ A auditoria recuperou e reconciliou duas camadas de evidência para a Seção 3.
    - Confirmou para `ResNet50` (`mean_logits`): acurácia micro (ponderada por sequência) **`72,69%`** (`316.218 / 435.050`), acurácia macro por espécie **`79,73%`** (`+7,05 pp`), com 6.704 espécies a 100% de acerto e 913 a 0%.
    - Executou calibração formal (ECE 15 bins e NLL sobre `softmax(mean_logits)`) na amostra diagnóstica de $N = 100$ sequências para todos os 5 modelos (`ECE = 0,1982`–`0,3998`; `ResNet50` com `NLL = 22,65` devido à superconfiança extrema, `mean_conf = 0,9218`).
    - Emitiu veredito diagnóstico **`INCONCLUSIVE` ("operational long-sequence observations only")** e `seen_genome = unknown`: a causa da queda dos modelos `ConvNeXt` e `ResNet50_F` em sequências longas não está estabelecida causalmente, e a independência em relação aos genomas de treino não pode ser afirmada sem *accession IDs*.
-   - **Pendência de sincronização:** Os CSVs finais `table_12_long_voter_comparison.csv` (20 linhas, SHA-256 `605207c5...`) e `stratified_long_errors.csv` (7,96 MB) foram gravados no servidor remoto e ainda não foram sincronizados localmente.
+   - **Artefatos sincronizados localmente:** `table_12_long_voter_comparison.csv` (20 linhas, SHA-256 `605207c5...`), `stratified_long_errors.csv` (7,96 MB), `long_sequence_diagnostics.json`, `manifest_02_voter_inference.json` e `manifest_03_voter_compare.json` estão agora sincronizados localmente (`VERIFIED_EXECUTED`), revelando duas descobertas decisivas:
+     1. **100% das 435.050 sequências têm 0% de bases ambíguas (`ambig_0_pct = 435.050`)**, descartando ambiguidade IUPAC como causa da queda.
+     2. **Efeito oposto do comprimento da sequência:** enquanto `ResNet50` melhora monotonicamente com o comprimento (`66,39%` em 0,5–2 kb → `71,52%` em 2–5 kb → `75,88%` em 5–10 kb), **todos os outros quatro modelos degradam monotonicamente** (`ResNet50_F`: `40,08%` → `12,62%`; `ConvNeXt_F`: `38,49%` → `10,96%`; `ConvNeXt_Z`: `25,57%` → `5,29%`; `ConvNeXt_T`: `8,37%` → `1,93%`). Consequentemente, a acurácia macro por espécie é muito superior à micro em `ResNet50_F` (`45,13%` vs. `21,54%`) e `ConvNeXt_F` (`43,61%` vs. `19,99%`), refletindo que espécies com genomas/subsequências mais longos recebem mais amostras na partição de teste.
 
 2. **Execução histórica completa (`long/cnn-long-voter.ipynb` e `long/cnn-long-voter-compare.ipynb`, `HISTORICAL`):**  
    Avaliou os mesmos 5 checkpoints sobre os mesmos `435.050` testes em $\epsilon = 0$ (espécie e gênero por mapeamento de espécie, `majority_vote`, `mean_logits` e `Top-5`) e sob ruído $\epsilon \in \{0{,}00, 0{,}02, 0{,}05, 0{,}10\}$.
@@ -108,13 +110,13 @@ Confirmado em `src/viral_cnn/inference/voter.py` (`VERIFIED_CODE` / `VERIFIED_EX
 
 Consolidado em [section_3_8_aggregation_performance.csv](file:///home/matheus/Documents/cnn_metagenome/docs/section_3_8_aggregation_performance.csv) ($N = 435{,}050$ sequências, 13.033 espécies):
 
-| Modelo | Espécie Top-1 (`majority_vote`) | Espécie Top-1 (`mean_logits`) | Espécie Top-5 (soma probs Top-5) | Gênero Top-1 (`majority_vote`, via espécie) | Gênero Top-1 (`mean_logits`, via espécie) | Status |
+| Modelo | Espécie Micro (`majority_vote`) | Espécie Micro (`mean_logits`) | Espécie Macro (`mean_logits`, 13.033 sp.) | Espécie Top-5 (histórico) | Gênero (`mean_logits`, histórico) | Status |
 |---|---:|---:|---:|---:|---:|---|
-| `ResNet50` | 66,67% | **72,69%** (C02 micro; macro **79,73%**) | 82,51% | 75,16% | **81,29%** | `VERIFIED_EXECUTED` (C02 `mean_logits`) / `HISTORICAL` (demais) |
-| `ResNet50_F` | 22,10% | 21,54% | 30,23% | 23,65% | 22,94% | `HISTORICAL` (aguarda sync T12 C02) |
-| `ConvNeXt_Z` | 12,01% | 12,00% | 23,09% | 12,35% | 12,32% | `HISTORICAL` (aguarda sync T12 C02) |
-| `ConvNeXt_T` | 3,49% | 3,71% | 13,75% | 4,68% | 4,90% | `HISTORICAL` (aguarda sync T12 C02) |
-| `ConvNeXt_F` | 20,38% | 19,99% | 34,13% | 22,06% | 21,55% | `HISTORICAL` (aguarda sync T12 C02) |
+| `ResNet50` | **66,66%** | **72,69%** | **79,73%** (`6.704` perfeitas / `913` zero) | 82,51% | 81,29% | `VERIFIED_EXECUTED` (C02) / `HISTORICAL` (Top-5, Gên.) |
+| `ResNet50_F` | **22,09%** | **21,54%** | **45,13%** (`4.569` perfeitas / `5.700` zero) | 30,23% | 22,94% | `VERIFIED_EXECUTED` (C02) / `HISTORICAL` (Top-5, Gên.) |
+| `ConvNeXt_Z` | **12,01%** | **12,00%** | **29,21%** (`2.456` perfeitas / `8.044` zero) | 23,09% | 12,32% | `VERIFIED_EXECUTED` (C02) / `HISTORICAL` (Top-5, Gên.) |
+| `ConvNeXt_T` | **3,49%** | **3,71%** | **7,76%** (`303` perfeitas / `11.000` zero) | 13,75% | 4,90% | `VERIFIED_EXECUTED` (C02) / `HISTORICAL` (Top-5, Gên.) |
+| `ConvNeXt_F` | **20,38%** | **19,99%** | **43,61%** (`4.400` perfeitas / `5.884` zero) | 34,13% | 21,55% | `VERIFIED_EXECUTED` (C02) / `HISTORICAL` (Top-5, Gên.) |
 
 *Macro-F1 e Weighted-F1 globais* não foram computados no notebook histórico e dependem da sincronização de `table_12_long_voter_comparison.csv` / predições de `c02-20261109T012615-2e5a72b2` (`NOT_RECOVERED` localmente).
 
@@ -147,9 +149,19 @@ Acurácia Top-1 de espécie (e gênero entre parênteses) em [section_3_8_robust
 
 ---
 
-## 11. Efeito do comprimento da sequência
+## 11. Efeito do comprimento da sequência (`VERIFIED_EXECUTED`)
 
-- **`NOT_RECOVERED` localmente:** Nenhuma tabela estratificada por faixa de comprimento (ex.: 1–2 kb, 2–4 kb, …, 8–10 kb) foi impressa nos notebooks. O arquivo `stratified_long_errors.csv` (7,96 MB, SHA-256 `a260d1e6...`) gerado por `c02-20261109T012615-2e5a72b2/long/03/` reside no servidor remoto e não foi sincronizado localmente. Por isso, **`docs/section_3_8_length_stratified_performance.csv` não foi criado**.
+Recuperado diretamente de `results_reproduction/runs/c02-20261109T012615-2e5a72b2/long/03/stratified_long_errors.csv` e consolidado em [section_3_8_length_stratified_performance.csv](file:///home/matheus/Documents/cnn_metagenome/docs/section_3_8_length_stratified_performance.csv) ($\epsilon = 0$, `pad` e `skip` idênticos; 0 sequências $< 512$ bp ou $> 10{,}000$ bp; 100% com 0% de bases ambíguas):
+
+| Modelo | `[512, 2000]` bp ($N=76{,}763$) `mean` / `maj` | `[2000, 5000]` bp ($N=151{,}486$) `mean` / `maj` | `[5000, 10001]` bp ($N=206{,}801$) `mean` / `maj` | Tendência com comprimento |
+|---|---|---|---|---|
+| `ResNet50` | 66,39% / 62,41% (+3,98 pp) | 71,52% / 65,97% (+5,55 pp) | **75,88%** / 68,75% (+7,12 pp) | **Cresce (+9,48 pp)** |
+| `ResNet50_F` | 40,08% / 40,93% (−0,85 pp) | 24,34% / 24,94% (−0,60 pp) | 12,62% / 13,02% (−0,40 pp) | **Cai (−27,46 pp)** |
+| `ConvNeXt_Z` | 25,57% / 25,99% (−0,42 pp) | 14,27% / 14,18% (+0,09 pp) | 5,29% / 5,23% (+0,06 pp) | **Cai (−20,29 pp)** |
+| `ConvNeXt_T` | 8,37% / 8,25% (+0,12 pp) | 3,79% / 3,46% (+0,33 pp) | 1,93% / 1,75% (+0,18 pp) | **Cai (−6,44 pp)** |
+| `ConvNeXt_F` | 38,49% / 39,50% (−1,01 pp) | 22,95% / 23,29% (−0,35 pp) | 10,96% / 11,15% (−0,19 pp) | **Cai (−27,53 pp)** |
+
+*Nota interpretativa:* Essa estratificação é observacional — faixas maiores concentram espécies com genomas maiores e composição taxonômica distinta, não devendo ser interpretada como efeito causal puro do comprimento sem controle de composição por espécie.
 
 ---
 
@@ -227,7 +239,7 @@ Resumo em [section_3_8_historical_reconciliation.csv](file:///home/matheus/Docum
 
 1. **Ausência de *accession IDs* (`seen_genome = unknown`):** Impede avaliar generalização para genomas independentes; resultados são estritamente *closed-set*.
 2. **Ruído longo modular não executado (`IMPLEMENTED_NOT_RUN`):** A única curva de ruído disponível é a histórica (injeção independente por janela pós-segmentação, sem máscara de padding e sem semente compartilhada).
-3. **CSVs finais C02 não sincronizados localmente:** `table_12_long_voter_comparison.csv` (20 linhas) e `stratified_long_errors.csv` (7,96 MB) de `c02-20261109T012615-2e5a72b2` estão apenas no servidor remoto.
+3. **Apontamento pendente em `configs/publication_c06.yaml` (`T12`):** Os arquivos finais de `c02-20261109T012615-2e5a72b2/long/03/` já estão sincronizados localmente; falta apenas vincular `T12` quando autorizado.
 4. **Calibração formal restrita a $N = 100$:** ECE e NLL no C02 foram computados sobre a amostra diagnóstica de 100 sequências (não sobre os 435.050).
 5. **Ausência de ICs e Macro-F1 global:** Apenas estimativas pontuais de acurácia estão disponíveis localmente.
 

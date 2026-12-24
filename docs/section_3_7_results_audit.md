@@ -264,7 +264,7 @@ Resumo completo em [section_3_7_historical_reconciliation.csv](file:///home/math
 
 ## 18. Evidências faltantes
 
-1. **Sincronização de artefatos remotos do `nb08`:** Os arquivos `table_09_exploratory_triplet_rscu.csv`, `table_10_atg_stop_null_check.csv`, `table_11_cooccurrence_permutation.csv`, `table_11b_jaccard_variant_diagnostics.csv` e `manifest_08_triplets.json` foram salvos no servidor remoto em `notebooks/reproduction/short/results_reproduction/motifs/`, mas ainda não estão versionados localmente.
+1. **Artefatos do `nb08` sincronizados localmente (`VERIFIED_EXECUTED`):** `table_09_exploratory_rscu.csv` (64 códons), `table_10_translation_boundary_signals.csv`, `table_11_cooccurrence_synergy.csv`, `table_11b_jaccard_variant_diagnostics.csv` e `manifest_08_triplets.json` estão agora sincronizados em `notebooks/reproduction/short/results_reproduction/motifs/`, e todos os 64 códons foram incorporados a [section_3_7_triplet_profile.csv](file:///home/matheus/Documents/cnn_metagenome/docs/section_3_7_triplet_profile.csv).
 2. **Apontamentos em `configs/publication_c06.yaml`:** `T8`–`T11` e `F3`–`F5` estão vazios.
 3. **Permutação de coocorrência nos outros 4 modelos (`ResNet50_F`, `ConvNeXt_Z/T/F`):** Não executada (apenas `ResNet50` foi testado em `nb08` Cell 7). Dado o resultado nulo em `ResNet50` ($p = 0{,}47$) e a natureza exploratória da análise, **não é necessária** para publicação caso a coocorrência seja movida para o Material Suplementar.
 
